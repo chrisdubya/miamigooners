@@ -87,6 +87,7 @@ export const PhotoCard = ({photo, onOpen, priority = false}: PhotoCardProps) => 
           alt={photo.description || `Miami Gooners watch party photo – ${photo.matchLabel}`}
           fill
           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+          unoptimized
           priority={priority}
           style={{
             objectFit: 'cover',

@@ -322,6 +322,7 @@ export const PhotoLightbox = ({
                 alt={photo.description || `Miami Gooners watch party photo – ${match.label}`}
                 fill
                 sizes="(max-width: 900px) 100vw, 60vw"
+                unoptimized
                 priority
                 style={{
                   objectFit: 'contain',
