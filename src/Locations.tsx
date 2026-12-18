@@ -192,9 +192,8 @@ export const Locations = () => (
         >
           official
         </a>{' '}
-        Arsenal Supporters Branch in Miami. We watch every match at two
-        locations: our home, The Bar in Coral Gables, and our satellite, The
-        Leinster in Downtown Miami. Follow our{' '}
+        Arsenal Supporters Branch in Miami. We watch every match at
+        The Bar in Coral Gables. Follow our{' '}
         <a style={linkStyle} href="https://www.instagram.com/miamigooners/">
           Instagram
         </a>{' '}
@@ -204,13 +203,7 @@ export const Locations = () => (
         </a>{' '}
         for the latest info. Come join us!
       </Typography>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {xs: '1fr', md: '1fr 1fr'},
-          gap: {xs: 3, md: 4},
-        }}
-      >
+      <Box sx={{maxWidth: 760}}>
         {LOCATIONS.map((location) => (
           <LocationCard key={location.id} location={location} />
         ))}

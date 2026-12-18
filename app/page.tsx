@@ -9,7 +9,7 @@ import type {Metadata} from 'next'
 export const metadata: Metadata = {
   title: 'Miami Gooners - Official Arsenal FC Supporters Club in Miami, FL',
   description:
-    'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables and The Leinster in Downtown Miami. Join us for match days, events, and official merchandise.',
+    'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Join us for match days, events, and official merchandise.',
   alternates: {
     canonical: 'https://miamigooners.com/',
   },
