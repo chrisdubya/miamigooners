@@ -16,14 +16,14 @@ export const metadata: Metadata = {
   title:
     'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
   description:
-    'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables and The Leinster in Downtown Miami. Follow us on instagram and X @miamigooners.',
+    'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
   openGraph: {
     type: 'website',
     url: 'https://miamigooners.com/',
     title:
       'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
     description:
-      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables and The Leinster in Downtown Miami. Follow us on instagram and X @miamigooners.',
+      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
     images: ['https://miamigooners.com/og-image.jpg'],
     siteName: 'Miami Gooners',
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title:
       'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
     description:
-      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables and The Leinster in Downtown Miami. Follow us on instagram and X @miamigooners.',
+      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
     images: ['https://miamigooners.com/og-image.jpg'],
   },
   icons: {

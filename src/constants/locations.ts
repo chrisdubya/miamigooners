@@ -10,7 +10,6 @@ export type WatchLocation = {
   url: string
 }
 
-// The Bar is our home; The Leinster is the satellite location downtown
 export const LOCATIONS: WatchLocation[] = [
   {
     id: 'the-bar',
@@ -22,17 +21,6 @@ export const LOCATIONS: WatchLocation[] = [
     postalCode: '33134',
     neighborhood: 'Coral Gables',
     url: 'https://www.instagram.com/thebargables',
-  },
-  {
-    id: 'the-leinster',
-    name: 'The Leinster',
-    label: 'Satellite',
-    street: '1600 NE 1st Ave',
-    city: 'Miami',
-    region: 'FL',
-    postalCode: '33132',
-    neighborhood: 'Downtown Miami',
-    url: 'https://theleinstermiami.com',
   },
 ]
 

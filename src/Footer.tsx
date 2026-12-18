@@ -58,8 +58,7 @@ export const Footer = () => {
                 Arsenal&apos;s Official Supporters Club in Miami, FL
               </Typography>
               <Typography variant="body2" sx={{color: '#71717A'}}>
-                We watch all matches at The Bar in Coral Gables and The Leinster
-                in Downtown Miami
+                We watch all matches at The Bar in Coral Gables
               </Typography>
             </Box>
 
@@ -98,7 +97,7 @@ export const Footer = () => {
                     transition: 'color 200ms ease',
                   }}
                 >
-                  Locations
+                  Where We Watch
                 </Link>
                 <Link
                   href="/shop"

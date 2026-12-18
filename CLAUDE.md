@@ -94,7 +94,7 @@ src/
 │   └── CartContext.tsx     # Cart state provider
 ├── constants/
 │   ├── teamColors.ts       # Premier League + cup team color definitions
-│   ├── locations.ts        # Watch locations (The Bar, The Leinster) — addresses, map/directions URLs
+│   ├── locations.ts        # Watch location (The Bar) — address, map/directions URLs
 │   └── images.ts           # Image asset constants
 └── utils/
     ├── events.ts           # Shared event data loading (used by API route and server page)
