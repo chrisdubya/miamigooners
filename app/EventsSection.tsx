@@ -1,16 +1,7 @@
 import {getAllEvents} from '../src/utils/events'
 import {getMatchPhotos} from '../src/utils/googleDrive'
 import {AllEvents} from '../src/AllEvents'
-
-const teamNameAliases: Record<string, string> = {
-  'bayern münchen': 'bayern munich',
-  'atleti': 'atletico madrid',
-}
-
-function normalizeTeam(name: string): string {
-  const lower = name.toLowerCase()
-  return teamNameAliases[lower] ?? lower
-}
+import {normalizeTeam} from '../src/utils/normalizeTeam'
 
 export async function EventsSection() {
   const [events, photosData] = await Promise.all([

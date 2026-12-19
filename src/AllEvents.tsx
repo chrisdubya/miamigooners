@@ -1,20 +1,12 @@
 'use client'
 import {useState, useMemo} from 'react'
-import {
-  Container,
-  Typography,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Box,
-  Chip,
-} from '@mui/material'
-import Grid from '@mui/material/Grid2'
-import {Event} from './Event'
-import {DateTime} from 'luxon'
+import {Accordion, AccordionSummary, AccordionDetails, Button} from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import {DateTime} from 'luxon'
+import {Event} from './Event'
 import {EventType} from '../types'
-import {doppler} from './font'
+import {normalizeTeam} from './utils/normalizeTeam'
+import styles from './Matches.module.css'
 
 const COMPETITION_FILTERS = [
   'All',
@@ -26,11 +18,7 @@ const COMPETITION_FILTERS = [
 ] as const
 
 // Competitions grouped under the single "Pre-season" chip
-const PRE_SEASON_COMPETITIONS = [
-  'Pre-season Friendly',
-  'Emirates Cup',
-  'FA Community Shield',
-]
+const PRE_SEASON_COMPETITIONS = ['Pre-season Friendly', 'Emirates Cup', 'FA Community Shield']
 
 // A match stays under Upcoming until this long after kickoff, so it stays
 // visible while it is still being played
@@ -38,7 +26,13 @@ const MATCH_WINDOW_HOURS = 2
 
 type FilterType = (typeof COMPETITION_FILTERS)[number]
 
-export const AllEvents = ({events, photoMatchMap = {}}: {events: EventType[]; photoMatchMap?: Record<string, string>}) => {
+export const AllEvents = ({
+  events,
+  photoMatchMap = {},
+}: {
+  events: EventType[]
+  photoMatchMap?: Record<string, string>
+}) => {
   const [filter, setFilter] = useState<FilterType>('All')
 
   const parseDate = (dateUtc: string) =>
@@ -60,12 +54,8 @@ export const AllEvents = ({events, photoMatchMap = {}}: {events: EventType[]; ph
       }
     })
 
-    upcoming.sort(
-      (a, b) => parseDate(a.DateUtc).toMillis() - parseDate(b.DateUtc).toMillis()
-    )
-    past.sort(
-      (a, b) => parseDate(b.DateUtc).toMillis() - parseDate(a.DateUtc).toMillis()
-    )
+    upcoming.sort((a, b) => parseDate(a.DateUtc).toMillis() - parseDate(b.DateUtc).toMillis())
+    past.sort((a, b) => parseDate(b.DateUtc).toMillis() - parseDate(a.DateUtc).toMillis())
 
     return {upcomingEvents: upcoming, pastEvents: past}
   }, [events])
@@ -73,9 +63,7 @@ export const AllEvents = ({events, photoMatchMap = {}}: {events: EventType[]; ph
   const filterEvents = (list: EventType[]) => {
     if (filter === 'All') return list
     if (filter === 'Pre-season')
-      return list.filter(
-        (e) => e.competition && PRE_SEASON_COMPETITIONS.includes(e.competition)
-      )
+      return list.filter((e) => e.competition && PRE_SEASON_COMPETITIONS.includes(e.competition))
     return list.filter((e) => e.competition === filter)
   }
 
@@ -83,162 +71,91 @@ export const AllEvents = ({events, photoMatchMap = {}}: {events: EventType[]; ph
   const filteredPast = filterEvents(pastEvents)
 
   return (
-    <Container id="matches">
-      <Box sx={{display: 'flex', flexDirection: 'column', gap: 2, pt: {xs: 6, md: 8}, pb: {xs: 8, md: 12}}}>
-        {/* Competition filter chips */}
-        <Box sx={{display: 'flex', gap: 1, flexWrap: 'wrap'}}>
-          {COMPETITION_FILTERS.map((comp) => (
-            <Chip
-              key={comp}
-              label={comp}
-              onClick={() => setFilter(comp)}
-              variant={filter === comp ? 'filled' : 'outlined'}
-              sx={{
-                backgroundColor:
-                  filter === comp ? '#DB0007' : 'transparent',
-                color: filter === comp ? '#fff' : '#A1A1AA',
-                borderColor: '#3A3A46',
-                '&:hover': {
-                  backgroundColor:
-                    filter === comp ? '#FF1A22' : 'rgba(219, 0, 7, 0.08)',
-                },
-              }}
-            />
-          ))}
-        </Box>
-
-        {/* UPCOMING MATCHES */}
-        <Accordion
-          defaultExpanded={true}
-          sx={{
-            bgcolor: 'transparent',
-            backgroundImage: 'none',
-            boxShadow: 'none',
-            mt: 4,
-          }}
-        >
-          <AccordionSummary
-            sx={{padding: 0}}
-            expandIcon={<ExpandMoreIcon sx={{color: '#DB0007'}} />}
-            aria-controls="upcoming-matches-content"
-            id="upcoming-matches-header"
+    <section className={`mg-wrap ${styles.matches}`} id="matches" aria-labelledby="matches-heading">
+      <div className={styles.heading}>
+        <h2 className="mg-heading" id="matches-heading">
+          Matches
+        </h2>
+        <p className="mg-label">Miami time · ET</p>
+      </div>
+      <div className={styles.filters} role="group" aria-label="Filter matches by competition">
+        {COMPETITION_FILTERS.map((comp) => (
+          <button
+            key={comp}
+            className="mg-choice"
+            aria-pressed={filter === comp}
+            onClick={() => setFilter(comp)}
           >
-            <Box>
-              <Typography
-                component="h2"
-                sx={{
-                  fontFamily: doppler.style.fontFamily,
-                  fontWeight: 700,
-                  fontSize: {xs: '1.5rem', md: '2rem'},
-                  letterSpacing: '0.02em',
-                  textTransform: 'lowercase',
-                  color: 'text.primary',
-                  margin: 0,
-                }}
-              >
-                Upcoming Matches
-              </Typography>
-              <Box
-                sx={{
-                  width: 80,
-                  height: 2,
-                  bgcolor: '#DB0007',
-                  mt: 1,
-                }}
-              />
-            </Box>
-          </AccordionSummary>
-
-          <AccordionDetails sx={{padding: 0}}>
-            <Grid container spacing={2} mt={2}>
-              {filteredUpcoming.length ? (
-                filteredUpcoming.map((event, index) => (
-                  <Event
-                    key={`${event.DateUtc}-${event.HomeTeam}-${event.AwayTeam}`}
-                    index={index}
-                    event={event}
-                  />
-                ))
-              ) : (
-                <Typography
-                  variant="h5"
-                  gutterBottom
-                  color="text.secondary"
-                  ml={1}
-                >
-                  No upcoming matches
-                </Typography>
-              )}
-            </Grid>
-          </AccordionDetails>
-        </Accordion>
-
-        {/* RECENT RESULTS */}
-        {filteredPast.length > 0 && (
-          <Accordion
-            defaultExpanded={true}
-            sx={{
-              bgcolor: 'transparent',
-              backgroundImage: 'none',
-              boxShadow: 'none',
-              mt: 4,
-            }}
-          >
-            <AccordionSummary
-              sx={{padding: 0}}
-              expandIcon={<ExpandMoreIcon sx={{color: '#DB0007'}} />}
-              aria-controls="past-results-content"
-              id="past-results-header"
-            >
-              <Box>
-                <Typography
-                  component="span"
-                  sx={{
-                    fontFamily: doppler.style.fontFamily,
-                    fontWeight: 700,
-                    fontSize: {xs: '1.5rem', md: '2rem'},
-                    letterSpacing: '0.02em',
-                    textTransform: 'lowercase',
-                    color: 'text.primary',
-                    display: 'block',
-                  }}
-                >
-                  Past Matches
-                </Typography>
-                <Box
-                  sx={{
-                    width: 80,
-                    height: 2,
-                    bgcolor: '#DB0007',
-                    mt: 1,
-                  }}
-                />
-              </Box>
-            </AccordionSummary>
-
-            <AccordionDetails sx={{padding: 0}}>
-              <Grid container spacing={2} mt={2}>
-                {filteredPast.map((event, index) => {
-                  const opp = event.AwayTeam === 'Arsenal' ? event.HomeTeam : event.AwayTeam
-                  const date = event.DateUtc.split(' ')[0]
-                  const normalizedOpp = ({'bayern münchen': 'bayern munich', 'atleti': 'atletico madrid'} as Record<string, string>)[opp.toLowerCase()] ?? opp.toLowerCase()
-                  const photoMatchId = photoMatchMap[`${normalizedOpp}|${date}`]
-                  return (
-                    <Event
-                      key={`${event.DateUtc}-${event.HomeTeam}-${event.AwayTeam}`}
-                      index={index}
-                      event={event}
-                      past
-                      photoMatchId={photoMatchId}
-                    />
-                  )
-                })}
-              </Grid>
-            </AccordionDetails>
-          </Accordion>
-        )}
-      </Box>
-    </Container>
+            {comp}
+          </button>
+        ))}
+      </div>
+      <select
+        className={styles.mobileFilter}
+        aria-label="Filter matches by competition"
+        value={filter}
+        onChange={(e) => setFilter(e.target.value as FilterType)}
+      >
+        {COMPETITION_FILTERS.map((comp) => (
+          <option key={comp} value={comp}>
+            {comp === 'All' ? 'All competitions' : comp}
+          </option>
+        ))}
+      </select>
+      <MatchList key={`upcoming-${filter}`} events={filteredUpcoming} />
+      {filteredPast.length > 0 && (
+        <MatchList key={`past-${filter}`} events={filteredPast} photoMatchMap={photoMatchMap} past />
+      )}
+    </section>
   )
 }
 
+function MatchList({
+  events,
+  photoMatchMap,
+  past = false,
+}: {
+  events: EventType[]
+  photoMatchMap?: Record<string, string>
+  past?: boolean
+}) {
+  const [showAll, setShowAll] = useState(false)
+  const id = past ? 'past-results' : 'upcoming-matches'
+  const initial = 6
+
+  return (
+    <Accordion defaultExpanded className={styles.board}>
+      <AccordionSummary
+        expandIcon={<ExpandMoreIcon color="secondary" />}
+        id={`${id}-header`}
+        aria-controls={`${id}-content`}
+      >
+        <span className={styles.subhead}>{past ? 'Past matches' : 'Upcoming matches'}</span>
+      </AccordionSummary>
+      <AccordionDetails sx={{padding: 0}}>
+        {!events.length && <p className={styles.empty}>No upcoming matches</p>}
+        {events.slice(0, showAll ? events.length : initial).map((event, index) => {
+          const opp = event.AwayTeam === 'Arsenal' ? event.HomeTeam : event.AwayTeam
+          const date = event.DateUtc.split(' ')[0]
+          const normalized = normalizeTeam(opp)
+          return (
+            <Event
+              key={`${event.DateUtc}-${opp}`}
+              event={event}
+              index={index}
+              past={past}
+              photoMatchId={photoMatchMap?.[`${normalized}|${date}`]}
+            />
+          )
+        })}
+        {events.length > initial && (
+          <div className={styles.more}>
+            <Button onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
+              {showAll ? 'Show fewer' : `Show all ${events.length} ${past ? 'results' : 'fixtures'}`}
+            </Button>
+          </div>
+        )}
+      </AccordionDetails>
+    </Accordion>
+  )
+}

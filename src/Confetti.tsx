@@ -1,5 +1,7 @@
 'use client'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef} from 'react'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import {colors} from './theme'
 
 type ConfettiProps = {
   active: boolean
@@ -21,7 +23,7 @@ type Piece = {
   flipPhase: number
 }
 
-const COLORS = ['#DB0007', '#FF1A22', '#D4A843', '#E8C96A', '#F5F5F7']
+const COLORS = [colors.red, colors.highlight, colors.gold, colors.paper, colors.cream]
 const MAX_PIECES = 250
 const GRAVITY = 0.12
 const DRAG = 0.99
@@ -69,13 +71,7 @@ export const Confetti = ({active, burstCount = 80, fallRate = 6}: ConfettiProps)
   const fallAccumulatorRef = useRef<number>(0)
   const activeRef = useRef<boolean>(active)
   const burstFiredRef = useRef<boolean>(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    }
-  }, [])
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
   useEffect(() => {
     activeRef.current = active

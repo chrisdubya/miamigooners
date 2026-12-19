@@ -1,7 +1,6 @@
 .hero {
   --available-height: calc(100svh - var(--cookie-banner-height, 0px));
   --scene-width: clamp(78vw, var(--available-height) * 1.72, 120vw);
-  --control-edge: clamp(16px, 2.4vw, 48px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -9,7 +8,7 @@
   align-items: center;
   min-height: clamp(45vw, var(--available-height), 68vw);
   padding: calc(64px + 1.5vw + var(--announcement-banner-height, 0px)) 0 calc(var(--scene-width) * 0.32);
-  background: #100c2d;
+  background: var(--mg-ink);
   color: white;
 }
 
@@ -124,18 +123,18 @@
   color: white;
   cursor: pointer;
   background: #150e36f5;
-  border: 3px solid #fff7e7;
+  border: 3px solid var(--mg-cream);
   box-shadow: 0 4px #9679ad, 0 7px #12082b;
 }
 
 .actions button {
-  background: #dc0b25;
-  border-color: #ff4350;
-  box-shadow: 0 4px #8b092a, 0 7px #12082b;
+  background: var(--mg-red);
+  border-color: var(--mg-highlight);
+  box-shadow: 0 4px var(--mg-base), 0 7px #12082b;
 }
 
 .actions a:hover { background: #38215d; }
-.actions button:hover { background: #fc1d33; }
+.actions button:hover { background: var(--mg-hover); }
 .actions > :active { transform: translateY(3px); }
 
 .hero :focus-visible {
@@ -150,94 +149,23 @@
   clip-path: polygon(0 0, 25% 0, 25% 14%, 50% 14%, 50% 29%, 75% 29%, 75% 43%, 100% 43%, 100% 57%, 75% 57%, 75% 71%, 50% 71%, 50% 86%, 25% 86%, 25% 100%, 0 100%);
 }
 
-.pause {
-  width: 14px;
-  height: 16px;
-  border-inline: 5px solid;
+.keys {
+  display: none;
 }
 
-.motion, .rally, .orbit {
+.scene:focus-visible ~ .keys {
+  display: block;
   position: absolute;
-  bottom: clamp(12px, 100% - var(--available-height) + 12px, var(--scene-width) * 0.13 - 44px);
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0c082de6;
-  color: #fff7ed;
-  cursor: pointer;
-  border: 2px solid #ffffff90;
-  touch-action: manipulation;
-}
-
-.orbit {
-  left: var(--control-edge);
-  font-size: clamp(0.75rem, 1vw, 0.9rem);
-  font-weight: 700;
-}
-
-.orbit button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  min-width: 44px;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.orbit button:nth-child(2) {
-  gap: 8px;
-  padding: 0 12px;
-  border-inline: 2px solid #ffffff45;
-  min-width: calc(14ch + 60px);
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-}
-
-.orbit button:is(:first-child, :last-child) span {
-  width: 10px;
-  height: 18px;
-  background: currentColor;
-  clip-path: polygon(0 40%, 32% 40%, 32% 20%, 65% 20%, 65% 0, 100% 0, 100% 29%, 68% 29%, 68% 71%, 100% 71%, 100% 100%, 65% 100%, 65% 80%, 32% 80%, 32% 60%, 0 60%);
-}
-
-.orbit button:last-child span { transform: scaleX(-1); }
-.orbit button:hover { background: #311948; color: #ffdf69; }
-.orbit button:active { background: #ad0824; }
-.orbit button:focus-visible { outline-offset: -3px; }
-
-.motion {
-  right: var(--control-edge);
-  width: 44px;
-}
-
-.rally {
-  right: calc(var(--control-edge) + 54px);
-  padding: 0 14px;
-  gap: 9px;
-  text-transform: uppercase;
-  font-size: clamp(0.75rem, 1vw, 0.9rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.rally::before {
-  content: '';
-  width: 26px;
-  height: 21px;
-  background: url('/images/hero/megaphone.png') no-repeat center / contain;
-  image-rendering: pixelated;
-}
-
-.motion:hover, .rally:hover {
-  background: #311948;
-  border-color: #fff7ed;
-}
-
-.rally:active {
-  background: #ad0824;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  padding: 6px 12px;
+  font: 700 0.8rem/1.5 var(--mg-mono);
+  text-align: center;
+  background: var(--mg-ink);
+  pointer-events: none;
 }
 
 .venue {
@@ -387,23 +315,43 @@
 }
 
 /* Hold the exact walking frame under each reaction, then resume it. */
-.plaza[data-rally='true'] .supporter,
-.plaza[data-rally='true'] .supporter::after,
-.plaza[data-rally='true'] .chant {
+.plaza[data-rally] .supporter,
+.plaza[data-rally] .supporter::after,
+.plaza[data-rally] .chant {
   animation-play-state: paused;
 }
 
-.plaza[data-rally='true'] .supporter::after,
-.plaza[data-rally='true'] .chant {
+.plaza[data-rally='cheer'] .supporter::after,
+.plaza[data-rally] .chant {
   opacity: 0;
 }
 
 .cheer {
   position: absolute;
   inset: -50% -20% 0;
-  background: url('/images/hero/cheer.png') no-repeat 0 calc(var(--row) * 10%) / 800% 600%;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Each pair of walk rows has one row of eight 56 × 84 cheer frames. */
+.cheer img {
+  position: absolute;
+  top: calc(var(--row) * -50%);
+  width: 800%;
+  max-width: none;
+  height: 600%;
   image-rendering: pixelated;
-  animation: walk 720ms steps(8) 2;
+}
+
+.plaza[data-rally='cheer'] .cheer { visibility: visible; }
+
+.plaza[data-rally='cheer'] .cheer img {
+  animation: jump 720ms steps(8, jump-none) 2 forwards;
+}
+
+@keyframes jump {
+  to { transform: translateX(-87.5%); }
 }
 
 .shout {
@@ -445,9 +393,9 @@
   animation-play-state: paused;
 }
 
-.hero[data-paused='true'] .cheer {
+.hero[data-paused='true'] .plaza .cheer img {
   animation: none;
-  background-position-x: calc(300% / 7);
+  transform: translateX(-37.5%);
 }
 
 .hero[data-paused='true'] .shout::before {
@@ -466,32 +414,6 @@
   .intro { width: max(36vw, 236px); }
   .intro img { width: 25vw; }
   .actions { margin-top: 12px; }
-  .motion, .rally, .orbit {
-    bottom: clamp(12px, 100% - var(--available-height) + 12px, var(--scene-width) * 0.215 - 44px);
-  }
-}
-
-@media (min-width: 561px) and (max-width: 680px) and (max-height: 360px) {
-  .motion, .rally {
-    top: calc(76px + var(--announcement-banner-height, 0px));
-    bottom: auto;
-  }
-}
-
-@media (max-width: 620px) {
-  .orbit button:nth-child(2) { min-width: 44px; padding: 0 8px; }
-  .orbit button:nth-child(2) span { display: none; }
-}
-
-@media (max-width: 414px) {
-  .hero { --control-edge: 10px; }
-  .orbit button, .orbit button:nth-child(2) { min-width: 40px; }
-  .rally { padding: 0 8px; gap: 5px; right: calc(var(--control-edge) + 50px); }
-}
-
-@media (max-width: 359px) {
-  .rally { padding-inline: 4px; }
-  .rally::before { display: none; }
 }
 
 @media (max-aspect-ratio: 6/5), (max-width: 560px) {
@@ -549,9 +471,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion, .chant { display: none; }
-  .rally { right: var(--control-edge); }
-  .cheer { animation: none; background-position-x: calc(300% / 7); }
+  .chant { display: none; }
+  .plaza[data-rally='cheer'] .cheer img { animation: none; transform: translateX(-37.5%); }
   .shout::before { display: none; }
   .lights, .stars { animation: none; }
   .supporter, .supporter::after {

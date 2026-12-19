@@ -23,7 +23,7 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
           component="img"
           image="/images/placeholder-tshirt.svg"
           alt={productTitle}
-          style={{width: '100%', height: 'auto', maxHeight: 500, objectFit: 'cover'}}
+          style={{width: '100%', height: 'auto', maxHeight: 600, objectFit: 'contain'}}
         />
       </Card>
     )
@@ -52,41 +52,43 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
           component="img"
           image={currentImage.url}
           alt={currentImage.altText || productTitle}
-          style={{width: '100%', height: 'auto', maxHeight: 500, objectFit: 'cover'}}
+          style={{width: '100%', height: 'auto', maxHeight: 600, objectFit: 'contain'}}
         />
-        
+
         {/* Navigation Arrows */}
         {hasMultipleImages && (
           <>
             <IconButton
+              aria-label="Previous image"
               onClick={goToPrevious}
               sx={{
                 position: 'absolute',
                 left: 8,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                backgroundColor: 'rgba(0,0,0,0.5)',
+                backgroundColor: 'var(--mg-ink)',
                 color: 'white',
                 '&:hover': {
-                  backgroundColor: 'rgba(0,0,0,0.7)',
-                }
+                  backgroundColor: 'var(--mg-panel)',
+                },
               }}
             >
               <ArrowBack />
             </IconButton>
-            
+
             <IconButton
+              aria-label="Next image"
               onClick={goToNext}
               sx={{
                 position: 'absolute',
                 right: 8,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                backgroundColor: 'rgba(0,0,0,0.5)',
+                backgroundColor: 'var(--mg-ink)',
                 color: 'white',
                 '&:hover': {
-                  backgroundColor: 'rgba(0,0,0,0.7)',
-                }
+                  backgroundColor: 'var(--mg-panel)',
+                },
               }}
             >
               <ArrowForward />
@@ -98,11 +100,11 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
                 position: 'absolute',
                 bottom: 8,
                 right: 8,
-                backgroundColor: 'rgba(0,0,0,0.7)',
+                backgroundColor: 'var(--mg-panel)',
                 color: 'white',
                 padding: '4px 8px',
-                borderRadius: '4px',
-                fontSize: '0.8rem'
+                fontFamily: 'var(--mg-mono)',
+                fontSize: '0.8rem',
               }}
             >
               {currentImageIndex + 1} / {images.length}
@@ -116,6 +118,8 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
         <div style={{display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 8}}>
           {images.map((image, index) => (
             <Card
+              component="button"
+              aria-pressed={currentImageIndex === index}
               key={index}
               onClick={() => goToImage(index)}
               sx={{
@@ -123,11 +127,11 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
                 height: 80,
                 cursor: 'pointer',
                 border: currentImageIndex === index ? '2px solid' : '2px solid transparent',
-                borderColor: currentImageIndex === index ? 'primary.main' : 'transparent',
+                borderColor: currentImageIndex === index ? 'secondary.main' : 'transparent',
                 '&:hover': {
                   border: '2px solid',
-                  borderColor: 'primary.main',
-                }
+                  borderColor: 'secondary.main',
+                },
               }}
             >
               <CardMedia
@@ -137,7 +141,7 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover'
+                  objectFit: 'cover',
                 }}
               />
             </Card>

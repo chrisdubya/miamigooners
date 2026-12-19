@@ -36,7 +36,7 @@ export default function PhotosContent({data}: PhotosContentProps) {
       isFirstRender.current = false
       return
     }
-    window.scrollTo({top: 0, behavior: 'smooth'})
+    window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})
   }, [filter])
 
   const photoItems: PhotoItem[] = useMemo(() => {
@@ -57,14 +57,6 @@ export default function PhotosContent({data}: PhotosContentProps) {
     )
   }, [nonEmptyMatches])
 
-  const totals: Record<string, number> = useMemo(() => {
-    const counts: Record<string, number> = {}
-    for (const match of nonEmptyMatches) {
-      counts[match.id] = match.files.length
-    }
-    return counts
-  }, [nonEmptyMatches])
-
   const visible: PhotoItem[] = useMemo(() => {
     return photoItems
       .filter((p) => p.matchId === filter)
@@ -83,7 +75,6 @@ export default function PhotosContent({data}: PhotosContentProps) {
         matches={nonEmptyMatches}
         activeFilter={filter}
         onFilterChange={setFilter}
-        totals={totals}
       />
       <PhotoGrid
         photos={visible}

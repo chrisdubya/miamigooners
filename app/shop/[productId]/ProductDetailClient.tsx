@@ -1,17 +1,8 @@
 'use client'
-import {
-  Box,
-  Typography,
-  Button,
-  Container,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-} from '@mui/material'
+import {Box, Typography, Button, Container} from '@mui/material'
 import Link from 'next/link'
 import {Footer} from '../../../src/Footer'
-import {ShopHero} from '../../../src/ShopHero'
+import styles from '../Shop.module.css'
 import {ProductImageGallery} from '../../../src/ProductImageGallery'
 import {CartButton} from '../../../src/CartButton'
 import Grid from '@mui/material/Grid2'
@@ -21,23 +12,15 @@ import {FREE_SHIPPING_MESSAGE} from '../../../src/constants/shipping'
 import {useState} from 'react'
 import {useCart} from '../../../src/context/CartContext'
 
-export default function ProductDetailClient({
-  product,
-}: {
-  product: ShopifyProduct
-}) {
+export default function ProductDetailClient({product}: {product: ShopifyProduct}) {
   const {addItem} = useCart()
 
   const getFirstAvailableVariant = () => {
-    const availableVariant = product.variants.edges.find(
-      ({node}) => node.availableForSale
-    )?.node
+    const availableVariant = product.variants.edges.find(({node}) => node.availableForSale)?.node
     return availableVariant || product.variants.edges[0]?.node
   }
 
-  const [selectedVariant, setSelectedVariant] = useState(
-    getFirstAvailableVariant()
-  )
+  const [selectedVariant, setSelectedVariant] = useState(getFirstAvailableVariant())
   const [isLoading, setIsLoading] = useState(false)
   const [isAdded, setIsAdded] = useState(false)
 
@@ -76,14 +59,11 @@ export default function ProductDetailClient({
   }
 
   const productImages = product.images.edges.map((edge) => edge.node)
-  const price =
-    selectedVariant?.price || product.priceRange.minVariantPrice
+  const price = selectedVariant?.price || product.priceRange.minVariantPrice
 
   return (
     <>
-      <ShopHero />
-
-      <Container maxWidth="lg" sx={{pt: 4, pb: 4}}>
+      <Container maxWidth="lg" className={styles.details}>
         <Box
           component="div"
           sx={{
@@ -93,31 +73,20 @@ export default function ProductDetailClient({
             marginBottom: 3,
           }}
         >
-          <Link href="/shop">
-            <Button startIcon={<ArrowBack />} variant="outlined">
-              Back to Shop
-            </Button>
-          </Link>
+          <Button component={Link} href="/shop" startIcon={<ArrowBack />} variant="outlined">
+            Back to shop
+          </Button>
           <CartButton />
         </Box>
 
         <Grid container spacing={4}>
           <Grid size={{xs: 12, md: 6}}>
-            <ProductImageGallery
-              images={productImages}
-              productTitle={product.title}
-            />
+            <ProductImageGallery images={productImages} productTitle={product.title} />
           </Grid>
 
           <Grid size={{xs: 12, md: 6}}>
             <Box component="div" sx={{paddingLeft: {md: 2}}}>
-              <Typography
-                variant="h3"
-                component="h1"
-                gutterBottom
-                color="primary"
-                fontWeight="bold"
-              >
+              <Typography variant="h2" component="h1" gutterBottom>
                 {product.title}
               </Typography>
 
@@ -130,7 +99,7 @@ export default function ProductDetailClient({
                   marginBottom: 3,
                 }}
               >
-                <Typography variant="h4" color="primary" fontWeight="bold">
+                <Typography color="secondary" sx={{font: '700 1.5rem var(--mg-mono)'}}>
                   {formatPrice(price.amount, price.currencyCode)}
                 </Typography>
                 {!product.tags.includes('local-pickup') && (
@@ -148,7 +117,7 @@ export default function ProductDetailClient({
                     alignItems: 'center',
                     gap: 1,
                     marginBottom: 3,
-                    color: '#D4A843',
+                    color: 'secondary.main',
                   }}
                 >
                   <LocalShipping sx={{fontSize: 18}} />
@@ -166,44 +135,21 @@ export default function ProductDetailClient({
               />
 
               {product.variants.edges.length > 1 && (
-                <Box component="div" sx={{marginBottom: 2}}>
-                  <FormControl fullWidth>
-                    <InputLabel>Size</InputLabel>
-                    <Select
-                      value={selectedVariant?.id || ''}
-                      label="Size"
-                      onChange={(e) => {
-                        const variant = product.variants.edges.find(
-                          (edge) => edge.node.id === e.target.value
-                        )?.node
-                        if (variant) {
-                          setSelectedVariant(variant)
-                        }
-                      }}
+                <fieldset>
+                  <legend className="mg-label">Size</legend>
+                  {product.variants.edges.map(({node: variant}) => (
+                    <button
+                      key={variant.id}
+                      className="mg-choice"
+                      aria-pressed={selectedVariant?.id === variant.id}
+                      disabled={!variant.availableForSale}
+                      aria-label={`${variant.title}, ${formatPrice(variant.price.amount, variant.price.currencyCode)}${variant.availableForSale ? '' : ', out of stock'}`}
+                      onClick={() => setSelectedVariant(variant)}
                     >
-                      {product.variants.edges.map(({node: variant}) => (
-                        <MenuItem
-                          key={variant.id}
-                          value={variant.id}
-                          disabled={!variant.availableForSale}
-                          sx={{
-                            textDecoration: !variant.availableForSale
-                              ? 'line-through'
-                              : 'none',
-                            opacity: !variant.availableForSale ? 0.6 : 1,
-                          }}
-                        >
-                          {variant.title} -{' '}
-                          {formatPrice(
-                            variant.price.amount,
-                            variant.price.currencyCode
-                          )}
-                          {!variant.availableForSale && ' (Out of Stock)'}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Box>
+                      {variant.title}
+                    </button>
+                  ))}
+                </fieldset>
               )}
 
               {selectedVariant && !selectedVariant.availableForSale && (
@@ -220,16 +166,10 @@ export default function ProductDetailClient({
                 size="large"
                 startIcon={<ShoppingCart />}
                 onClick={handleAddToCart}
-                disabled={
-                  !selectedVariant?.availableForSale || isLoading || isAdded
-                }
-                sx={{mt: 2}}
+                disabled={!selectedVariant?.availableForSale || isLoading || isAdded}
+                sx={{mt: 2, minWidth: 220}}
               >
-                {isLoading
-                  ? 'Adding to Cart...'
-                  : isAdded
-                    ? 'Added!'
-                    : 'Add to Cart'}
+                {isLoading ? 'Adding to Cart...' : isAdded ? 'Added!' : 'Add to Cart'}
               </Button>
             </Box>
           </Grid>

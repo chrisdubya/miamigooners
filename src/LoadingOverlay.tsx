@@ -11,7 +11,7 @@ export function LoadingOverlay({open}: LoadingOverlayProps) {
       open={open}
       sx={{
         zIndex: (theme) => theme.zIndex.drawer + 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        backgroundColor: 'rgba(16,12,45,0.85)',
         flexDirection: 'column',
       }}
     >

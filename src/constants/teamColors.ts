@@ -146,7 +146,7 @@ export const teamColors: TeamColors[] = [
     team: 'Leicester',
   },
   {
-    primary: 'rgb(222,44,55)',
+    primary: '#0053A0',
     secondary: '#fff',
     team: 'Ipswich',
   },
@@ -245,5 +245,45 @@ export const teamColors: TeamColors[] = [
     primary: '#005BAC',
     secondary: '#FFFFFF',
     team: 'Como',
+  },
+  {
+    primary: '#CE1026',
+    secondary: '#FFFFFF',
+    team: 'Olympiacos',
+  },
+  {
+    primary: '#FFFFFF',
+    secondary: '#D70024',
+    team: 'Slavia Praha',
+  },
+  {
+    primary: '#087AC3',
+    secondary: '#000000',
+    team: 'Club Brugge',
+  },
+  {
+    primary: '#0047AC',
+    secondary: '#000000',
+    team: 'Inter',
+  },
+  {
+    primary: '#007F4E',
+    secondary: '#FFFFFF',
+    team: 'Sporting CP',
+  },
+  {
+    primary: '#00A0DE',
+    secondary: '#FFFFFF',
+    team: 'Napoli',
+  },
+  {
+    primary: '#E01E36',
+    secondary: '#192A48',
+    team: 'Lille',
+  },
+  {
+    primary: '#101014',
+    secondary: '#FF66AD',
+    team: 'Sabah',
   },
 ]

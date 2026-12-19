@@ -199,5 +199,5 @@ export function usePlazaOrbit(paused: boolean) {
     onLostPointerCapture: endDrag, onPointerLeave: endDrag, onClickCapture,
   } : {}
 
-  return {image, canvas, ready, camera, view, manual, turn, onKeyDown, dragging, handlers}
+  return {image, canvas, ready, camera, view, onKeyDown, dragging, handlers}
 }

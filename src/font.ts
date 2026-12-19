@@ -1,28 +1,20 @@
-import {Inter, JetBrains_Mono} from 'next/font/google'
-import localFont from 'next/font/local'
+import {Jersey_10, JetBrains_Mono, Space_Grotesk} from 'next/font/google'
 
-export const inter = Inter({
-  weight: ['300', '400', '500', '600', '700'],
+export const bodyFont = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  fallback: ['system-ui', '-apple-system', 'sans-serif'],
+  variable: '--mg-body',
 })
 
-export const doppler = localFont({
-  src: [
-    {path: '../public/fonts/doppler-regular-webfont.woff2'},
-    {path: '../public/fonts/doppler-regular-webfont.woff'},
-  ],
+export const displayFont = Jersey_10({
+  weight: '400',
+  subsets: ['latin'],
   display: 'swap',
-  fallback: ['Georgia', 'serif'],
+  variable: '--mg-display',
 })
 
 export const jetbrainsMono = JetBrains_Mono({
-  weight: ['400', '500', '700'],
   subsets: ['latin'],
   display: 'swap',
-  fallback: ['ui-monospace', 'Courier New', 'monospace'],
+  variable: '--mg-mono',
 })
-
-// Keep backward compat export
-export const roboto = inter

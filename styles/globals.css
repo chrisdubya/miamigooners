@@ -1,74 +1,30 @@
 @import "tailwindcss";
 
-@theme {
-  /* Colors - New design system */
-  --color-arsenal-red: #DB0007;
-  --color-arsenal-red-light: #FF1A22;
-  --color-arsenal-red-dark: #A30005;
-  --color-cannon-gold: #D4A843;
-  --color-cannon-gold-light: #E8C96A;
-  --color-cannon-gold-dark: #B08A2E;
-  --color-bg-primary: #0A0A0B;
-  --color-bg-elevated: #111113;
-  --color-bg-surface: #1A1A1E;
-  --color-bg-surface-hover: #222228;
-  --color-bg-overlay: #2A2A32;
-  --color-border-subtle: #2E2E38;
-  --color-border-default: #3A3A46;
-  --color-border-strong: #4A4A58;
-  --color-text-primary: #F5F5F7;
-  --color-text-secondary: #A1A1AA;
-  --color-text-tertiary: #71717A;
+@import "./giralda.css";
 
-  /* Keep old token as alias during migration */
-  --color-gooner-red: #DB0007;
-  --color-gooner-red-dark: #A30005;
-
-  /* Fonts */
-  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
-
-  /* Existing glitch animations */
-  --animate-glitch-anim-1: glitch-anim-1 2s infinite linear alternate;
-  --animate-glitch-anim-2: glitch-anim-2 2.3s -0.8s infinite linear alternate;
-  --animate-glitch-anim-flash: glitch-anim-flash 1s infinite linear;
-
-  @keyframes glitch-anim-1 {
-    0% { clip-path: polygon(0 0%, 100% 0%, 100% 5%, 0 5%); }
-    10% { clip-path: polygon(0 15%, 100% 15%, 100% 15%, 0 15%); }
-    20% { clip-path: polygon(0 10%, 100% 10%, 100% 20%, 0 20%); }
-    30% { clip-path: polygon(0 1%, 100% 1%, 100% 2%, 0 2%); }
-    40% { clip-path: polygon(0 35%, 100% 35%, 100% 35%, 0 35%); }
-    50% { clip-path: polygon(0 45%, 100% 45%, 100% 46%, 0 46%); }
-    60% { clip-path: polygon(0 50%, 100% 50%, 100% 70%, 0 70%); }
-    70% { clip-path: polygon(0 70%, 100% 70%, 100% 70%, 0 70%); }
-    80% { clip-path: polygon(0 80%, 100% 80%, 100% 80%, 0 80%); }
-    90% { clip-path: polygon(0 50%, 100% 50%, 100% 55%, 0 55%); }
-    100% { clip-path: polygon(0 60%, 100% 60%, 100% 70%, 0 70%); }
-  }
-
-  @keyframes glitch-anim-2 {
-    0% { clip-path: polygon(0 15%, 100% 15%, 100% 30%, 0 30%); }
-    15% { clip-path: polygon(0 3%, 100% 3%, 100% 3%, 0 3%); }
-    25% { clip-path: polygon(0 8%, 100% 8%, 100% 20%, 0 20%); }
-    30% { clip-path: polygon(0 20%, 100% 20%, 100% 20%, 0 20%); }
-    45% { clip-path: polygon(0 45%, 100% 45%, 100% 45%, 0 45%); }
-    50% { clip-path: polygon(0 50%, 100% 50%, 100% 57%, 0 57%); }
-    65% { clip-path: polygon(0 60%, 100% 60%, 100% 60%, 0 60%); }
-    75% { clip-path: polygon(0 80%, 100% 80%, 100% 80%, 0 80%); }
-    80% { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); }
-    95% { clip-path: polygon(0 45%, 100% 45%, 100% 60%, 0 60%); }
-    100% { clip-path: polygon(0 11%, 100% 11%, 100% 15%, 0 15%); }
-  }
-
-  @keyframes glitch-anim-flash {
-    0% { opacity: 0.2; }
-    30%, 100% { opacity: 0; }
-  }
+@theme inline {
+  --color-arsenal-red: var(--mg-red);
+  --color-arsenal-red-light: var(--mg-highlight);
+  --color-arsenal-red-dark: var(--mg-hover);
+  --color-cannon-gold: var(--mg-gold);
+  --color-bg-primary: var(--mg-ink);
+  --color-bg-elevated: var(--mg-panel);
+  --color-bg-surface: var(--mg-panel);
+  --color-bg-surface-hover: var(--mg-raised);
+  --color-bg-overlay: var(--mg-raised);
+  --color-border-subtle: var(--mg-rule);
+  --color-border-default: var(--mg-edge);
+  --color-border-strong: var(--mg-muted);
+  --color-text-primary: var(--mg-cream);
+  --color-text-secondary: var(--mg-muted);
+  --color-text-tertiary: var(--mg-muted);
+  --color-gooner-red: var(--mg-red);
+  --color-gooner-red-dark: var(--mg-hover);
+  --font-heading: var(--mg-display);
+  --font-sans: var(--mg-body);
+  --font-mono: var(--mg-mono);
 }
 
-/* New animation keyframes */
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -94,26 +50,6 @@
     opacity: 1;
     transform: scale(1);
   }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(219, 0, 7, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(219, 0, 7, 0); }
-}
-
-@keyframes matchday-pulse {
-  0%, 100% { text-shadow: 0 0 4px rgba(219, 0, 7, 0.3); }
-  50% { text-shadow: 0 0 16px rgba(219, 0, 7, 0.8), 0 0 32px rgba(219, 0, 7, 0.3); }
-}
-
-@keyframes emberFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.3; }
-  50% { transform: translateY(-30px); opacity: 0.8; }
-}
-
-/* Scroll padding for fixed navbar */
-html {
-  scroll-padding-top: 64px;
 }
 
 /* Reduced motion */

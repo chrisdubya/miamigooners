@@ -1,5 +1,5 @@
 'use client'
-import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject} from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {jetbrainsMono} from './font'
@@ -23,13 +23,27 @@ const supporters = [
 const chants = ['Arsenal!', 'COYG!', 'Vamos!', 'Gooners!']
 const bar = LOCATIONS.find(location => location.id === 'the-bar')
 
-function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | null>, paused: boolean}) {
-  const {image, canvas, ready, camera, view, manual, turn, onKeyDown, dragging, handlers} = usePlazaOrbit(paused)
+function MatchdayScene({actions, paused, togglePause}: {
+  actions: RefObject<HTMLDivElement | null>
+  paused: boolean
+  togglePause: () => void
+}) {
+  const {image, canvas, ready, camera, view, onKeyDown, dragging, handlers} = usePlazaOrbit(paused)
   const rotated = view.yaw !== 0 || view.tilt !== 0 || view.framing !== 0
   const plaza = useRef<HTMLDivElement>(null)
   const shout = useRef<HTMLDivElement>(null)
   const count = useRef(0)
   const [rally, setRally] = useState<{id: number, leader: number} | null>(null)
+  const [cheerReady, setCheerReady] = useState(false)
+
+  useEffect(() => {
+    // Decode the actual images we'll reveal, including on a cold cache.
+    // If the sheet fails, keep the walking poses and show the chant bubble.
+    const poses = plaza.current!.querySelectorAll('img')
+    Promise.all(Array.from(poses, pose => pose.decode()))
+      .then(() => setCheerReady(true))
+      .catch(() => setCheerReady(false))
+  }, [])
 
   useEffect(() => {
     if (!rally) return
@@ -37,19 +51,36 @@ function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | n
     return () => window.clearTimeout(timeout)
   }, [rally])
 
-  function startChant(selected?: number) {
+  function startChant(leader: number) {
+    // Restart a chant in progress without remounting any of the images.
+    if (rally) {
+      plaza.current!.querySelectorAll('img').forEach(pose => {
+        for (const jump of pose.getAnimations()) jump.currentTime = 0
+      })
+    }
+    setRally({id: count.current++, leader})
+  }
+
+  function handleSceneKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget) return
+    if (event.key !== 'Enter' && event.key !== ' ') {
+      if (ready) onKeyDown(event)
+      return
+    }
+    event.preventDefault()
+    if (event.repeat) return
+    if (event.key === ' ') return togglePause()
+
+    // A keyboard chant starts near the middle of the visible walk.
     const street = plaza.current!
     const bounds = street.getBoundingClientRect()
     const fans = Array.from(street.children, child => child.getBoundingClientRect())
     const center = (fan: DOMRect) => fan.left + fan.width / 2
-    // The button picks a fan near the middle of the visible walk, even on
-    // phones where much of Giralda is cropped off the left of the screen.
     const start = Math.max(0, bounds.left + bounds.width * 0.12)
     const door = bounds.left + bounds.width * 0.62
     const target = (start + door) / 2
     const distance = (index: number) => Math.abs(center(fans[index]) - target)
-    const leader = selected ?? fans.reduce((best, _, i) => distance(i) < distance(best) ? i : best, 0)
-    setRally({id: count.current++, leader})
+    startChant(fans.reduce((best, _, i) => distance(i) < distance(best) ? i : best, 0))
   }
 
   useLayoutEffect(() => {
@@ -77,6 +108,11 @@ function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | n
     <>
       <div
         className={styles.scene}
+        role="group"
+        aria-label="Giralda Plaza"
+        aria-describedby="plaza-keys"
+        tabIndex={0}
+        onKeyDown={handleSceneKey}
         data-ready={ready}
         data-dragging={dragging}
         style={streetStyle(camera) as CSSProperties}
@@ -96,8 +132,7 @@ function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | n
             <span>{bar.street}</span>
           </a>
         )}
-        {/* The moving fans are shortcuts to the stationary chant button. */}
-        <div className={styles.plaza} ref={plaza} data-rally={!!rally} aria-hidden="true">
+        <div className={styles.plaza} ref={plaza} data-rally={rally && (cheerReady ? 'cheer' : 'pending')} aria-hidden="true">
           {supporters.map(({start, size, stride, lane, cheers}, index) => (
             <div
               key={index}
@@ -112,13 +147,18 @@ function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | n
               } as CSSProperties}
             >
               {cheers && <span className={styles.chant} />}
-              {rally && (
-                <span
-                  key={rally.id}
-                  className={styles.cheer}
-                  style={{animationDelay: `${Math.abs(rally.leader - index) * 95}ms`}}
+              <span className={styles.cheer}>
+                <Image
+                  src="/images/hero/cheer.png"
+                  alt=""
+                  width={448}
+                  height={504}
+                  loading="eager"
+                  unoptimized
+                  draggable={false}
+                  style={{animationDelay: rally ? `${Math.abs(rally.leader - index) * 95}ms` : undefined}}
                 />
-              )}
+              </span>
             </div>
           ))}
         </div>
@@ -134,22 +174,10 @@ function MatchdayScene({actions, paused}: {actions: RefObject<HTMLDivElement | n
           />
         )}
       </div>
-      {ready && (
-        <div role="group" aria-label="Rotate the view of Giralda Plaza" className={`${styles.orbit} ${jetbrainsMono.className}`} onKeyDown={onKeyDown}>
-          <button aria-label="Rotate left" onClick={() => turn(view.yaw - 0.5)}><span /></button>
-          <button {...handlers} aria-label="Reset view" title="Drag to rotate or click to reset" onClick={() => turn(0, 0, 0)}>
-            <svg aria-hidden="true" viewBox="0 0 24 20" width="24" height="20" fill="currentColor">
-              <path d="M6 1h12v2h3v2h2v6h-2V7h-2V5h-3V3H8v2H5v2H3v4h2v2h3v2h6v-3h2v2h2v2h2v2h-4v2h-2v-3H6v-2H3v-2H1V5h2V3h3z"/>
-              <path fill="#ffce62" d="M10 6h4v2h2v3h-2v2h-4v-2H8V8h2z"/>
-            </svg>
-            <span>{rotated && (manual || paused) ? 'Reset view' : 'Drag to rotate'}</span>
-          </button>
-          <button aria-label="Rotate right" onClick={() => turn(view.yaw + 0.5)}><span /></button>
-        </div>
-      )}
-      <button className={`${styles.rally} ${jetbrainsMono.className}`} onClick={() => startChant()}>
-        Start a chant
-      </button>
+      <span className={styles.keys} id="plaza-keys">
+        {ready && 'Arrow keys to rotate · Home to reset · '}
+        Enter to chant · Space to {paused ? 'play' : 'pause'}
+      </span>
       <span className="sr-only" role="status">
         {rally && `The supporters cheer together. ${chants[rally.id % chants.length]}`}
       </span>
@@ -200,14 +228,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <MatchdayScene actions={actions} paused={paused || !inView} />
-      <button
-        className={styles.motion}
-        aria-label={paused ? 'Play animation' : 'Pause animation'}
-        onClick={() => setPaused(!paused)}
-      >
-        <span className={paused ? styles.play : styles.pause} aria-hidden="true" />
-      </button>
+      <MatchdayScene actions={actions} paused={paused || !inView} togglePause={() => setPaused(value => !value)} />
     </section>
   )
 }

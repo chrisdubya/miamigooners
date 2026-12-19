@@ -1,43 +1,18 @@
 import {Suspense} from 'react'
-import type {Metadata} from 'next'
+import {cards, pageMetadata, siteUrl} from '../../src/metadata'
 import {getMatchPhotos} from '../../src/utils/googleDrive'
 import {getAllEvents} from '../../src/utils/events'
 import PhotosContent from './PhotosContent'
 import type {MatchFolder} from '../../src/types/photos'
+import {normalizeTeam} from '../../src/utils/normalizeTeam'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/matchday-photos',
   title: 'Matchday Photos - Miami Gooners | Arsenal Watch Party Photos in Miami',
   description:
-    'Browse matchday photos from Miami Gooners Arsenal watch parties at The Bar in Coral Gables, FL. Thousands of photos from Premier League, Champions League, FA Cup, and Carabao Cup matchdays.',
-  alternates: {canonical: 'https://miamigooners.com/matchday-photos'},
-  openGraph: {
-    type: 'website',
-    url: 'https://miamigooners.com/matchday-photos',
-    title: 'Matchday Photos - Miami Gooners',
-    description:
-      'Browse matchday photos from Miami Gooners Arsenal watch parties at The Bar in Coral Gables, FL.',
-    images: ['https://miamigooners.com/og-image.jpg'],
-    siteName: 'Miami Gooners',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Matchday Photos - Miami Gooners',
-    description:
-      'Browse matchday photos from Miami Gooners Arsenal watch parties at The Bar in Coral Gables, FL.',
-    images: ['https://miamigooners.com/og-image.jpg'],
-  },
-}
-
-// Normalize team names so UCL API names match Drive folder names
-const teamNameAliases: Record<string, string> = {
-  'bayern münchen': 'bayern munich',
-  'atleti': 'atletico madrid',
-}
-
-function normalizeTeam(name: string): string {
-  const lower = name.toLowerCase()
-  return teamNameAliases[lower] ?? lower
-}
+    'Browse matchday photos from Miami Gooners Arsenal watch parties at The Bar in Coral Gables, FL.',
+  image: cards.photos,
+})
 
 export default async function MatchdayPhotos() {
   const [data, events] = await Promise.all([
@@ -99,6 +74,7 @@ export default async function MatchdayPhotos() {
     description:
       'Photos from Miami Gooners Arsenal watch parties at The Bar in Coral Gables, FL.',
     url: 'https://miamigooners.com/matchday-photos',
+    image: new URL(cards.photos.url, siteUrl).href,
     isPartOf: {
       '@type': 'WebSite',
       name: 'Miami Gooners',

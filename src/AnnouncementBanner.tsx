@@ -2,7 +2,7 @@
 import {useEffect, useState} from 'react'
 import {Box, Button} from '@mui/material'
 import {ANNOUNCEMENT_EXPIRY, ANNOUNCEMENT_OPEN_EVENT} from './AnnouncementModal'
-import {inter} from './font'
+import {bodyFont} from './font'
 
 const BANNER_HEIGHT_PX = 40
 
@@ -43,7 +43,7 @@ export const AnnouncementBanner = () => {
         left: 0,
         right: 0,
         height: `${BANNER_HEIGHT_PX}px`,
-        backgroundColor: '#DB0007',
+        backgroundColor: 'var(--mg-red)',
         color: '#fff',
         display: 'flex',
         alignItems: 'center',
@@ -51,7 +51,7 @@ export const AnnouncementBanner = () => {
         gap: {xs: 1, sm: 1.5},
         zIndex: 60,
         px: 2,
-        fontFamily: inter.style.fontFamily,
+        fontFamily: bodyFont.style.fontFamily,
         fontSize: {xs: '0.75rem', sm: '0.875rem'},
         fontWeight: 600,
         textAlign: 'center',
@@ -70,7 +70,7 @@ export const AnnouncementBanner = () => {
         disableRipple
         sx={{
           color: '#fff',
-          fontFamily: inter.style.fontFamily,
+          fontFamily: bodyFont.style.fontFamily,
           fontWeight: 700,
           fontSize: {xs: '0.75rem', sm: '0.875rem'},
           textTransform: 'uppercase',
