@@ -12,6 +12,7 @@ import {
   Divider,
 } from '@mui/material'
 import Link from 'next/link'
+import {Supporter} from '../../../src/SectionBanner'
 import {Footer} from '../../../src/Footer'
 import {
   ArrowBack,
@@ -23,10 +24,7 @@ import {
   CheckCircle,
 } from '@mui/icons-material'
 import {useCart} from '../../../src/context/CartContext'
-import {
-  formatPrice,
-  createCartWithMultipleItems,
-} from '../../../src/utils/shopify'
+import {formatPrice, createCartWithMultipleItems} from '../../../src/utils/shopify'
 import {FREE_SHIPPING_THRESHOLD} from '../../../src/constants/shipping'
 import {useState} from 'react'
 
@@ -84,28 +82,22 @@ export default function Cart() {
       <>
         <Container
           maxWidth="lg"
-          sx={{pt: 12, pb: 4, minHeight: '60vh'}}
+          sx={{pt: 'calc(var(--header-height) + 32px)', pb: 8, minHeight: '60vh'}}
         >
           <Box component="div" sx={{marginBottom: 3}}>
-            <Link href="/shop">
-              <Button startIcon={<ArrowBack />} variant="outlined">
-                Back to Shop
-              </Button>
-            </Link>
+            <Button component={Link} href="/shop" startIcon={<ArrowBack />} variant="outlined">
+              Back to shop
+            </Button>
           </Box>
 
           <Box component="div" sx={{textAlign: 'center', paddingY: 8}}>
-            <ShoppingCart
-              sx={{fontSize: 64, color: 'grey.400', marginBottom: 2}}
-            />
-            <Typography variant="h4" component="h1" gutterBottom>
+            <Supporter row={2} />
+            <Typography variant="h2" component="h1" gutterBottom>
               Your cart is empty
             </Typography>
-            <Link href="/shop">
-              <Button variant="contained" color="primary" size="large">
-                Continue Shopping
-              </Button>
-            </Link>
+            <Button component={Link} href="/shop" variant="contained" color="primary" size="large">
+              Continue Shopping
+            </Button>
           </Box>
         </Container>
 
@@ -116,23 +108,15 @@ export default function Cart() {
 
   return (
     <>
-      <Container maxWidth="lg" sx={{pt: 12, pb: 4}}>
+      <Container maxWidth="lg" sx={{pt: 'calc(var(--header-height) + 32px)', pb: 8}}>
         <Box component="div" sx={{marginBottom: 3}}>
-          <Link href="/shop">
-            <Button startIcon={<ArrowBack />} variant="outlined">
-              Back to Shop
-            </Button>
-          </Link>
+          <Button component={Link} href="/shop" startIcon={<ArrowBack />} variant="outlined">
+            Back to shop
+          </Button>
         </Box>
 
-        <Typography
-          variant="h3"
-          component="h1"
-          gutterBottom
-          color="primary"
-          fontWeight="bold"
-        >
-          Shopping Cart ({state.totalQuantity} items)
+        <Typography variant="h2" component="h1" gutterBottom>
+          Shopping Cart ({state.totalQuantity})
         </Typography>
 
         <Box
@@ -143,50 +127,49 @@ export default function Cart() {
             flexDirection: {xs: 'column', md: 'row'},
           }}
         >
-          <Box component="div" sx={{flex: 1}}>
+          <Box component="div" sx={{flex: 1, minWidth: 0}}>
             {state.items.map((item) => (
               <Card key={item.variantId} sx={{marginBottom: 2}}>
                 <CardContent>
-                  <Box component="div" sx={{display: 'flex', gap: 2}}>
+                  <Box
+                    component="div"
+                    sx={{
+                      display: 'grid',
+                      gridTemplateColumns: {xs: '72px 1fr', sm: '100px 1fr auto'},
+                      gap: 2,
+                    }}
+                  >
                     {item.image && (
                       <CardMedia
                         component="img"
                         sx={{
-                          width: 100,
-                          height: 100,
+                          width: '100%',
+                          aspectRatio: '1',
                           objectFit: 'cover',
-                          borderRadius: 1,
                         }}
                         image={item.image.url}
                         alt={item.image.altText || item.productTitle}
                       />
                     )}
 
-                    <Box component="div" sx={{flex: 1}}>
+                    <Box component="div" sx={{gridColumn: 2, minWidth: 0}}>
                       <Typography variant="h6" component="h2" gutterBottom>
                         {item.productTitle}
                       </Typography>
 
                       {item.variantTitle !== 'Default Title' && (
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          gutterBottom
-                        >
+                        <Typography variant="body2" color="text.secondary" gutterBottom>
                           {item.variantTitle}
                         </Typography>
                       )}
 
                       <Typography
                         variant="body1"
-                        color="primary"
-                        fontWeight="bold"
+                        color="secondary"
+                        sx={{fontFamily: 'var(--mg-mono)', fontWeight: 700}}
                         gutterBottom
                       >
-                        {formatPrice(
-                          item.price.amount,
-                          item.price.currencyCode
-                        )}
+                        {formatPrice(item.price.amount, item.price.currencyCode)}
                       </Typography>
 
                       {!item.availableForSale && (
@@ -194,72 +177,64 @@ export default function Cart() {
                           Out of stock
                         </Typography>
                       )}
-
-                      <Box
-                        component="div"
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 1,
-                          marginTop: 2,
-                        }}
+                    </Box>
+                    <Box
+                      component="div"
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: {xs: 0, sm: 1},
+                        flexWrap: 'wrap',
+                        gridColumn: {xs: '1 / -1', sm: '2 / -1'},
+                      }}
+                    >
+                      <IconButton
+                        aria-label="Decrease quantity"
+                        size="small"
+                        onClick={() => handleQuantityChange(item.variantId, item.quantity - 1)}
                       >
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleQuantityChange(
-                              item.variantId,
-                              item.quantity - 1
-                            )
-                          }
-                        >
-                          <Remove />
-                        </IconButton>
+                        <Remove />
+                      </IconButton>
 
-                        <TextField
-                          type="number"
-                          value={item.quantity}
-                          onChange={(e) =>
-                            handleQuantityChange(
-                              item.variantId,
-                              parseInt(e.target.value) || 0
-                            )
-                          }
-                          inputProps={{
-                            min: 0,
-                            style: {textAlign: 'center'},
-                          }}
-                          sx={{width: 80}}
-                          size="small"
-                        />
+                      <TextField
+                        type="number"
+                        value={item.quantity}
+                        onChange={(e) =>
+                          handleQuantityChange(item.variantId, parseInt(e.target.value) || 0)
+                        }
+                        inputProps={{
+                          min: 0,
+                          'aria-label': 'Quantity',
+                          style: {textAlign: 'center'},
+                        }}
+                        sx={{width: 80}}
+                        size="small"
+                      />
 
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleQuantityChange(
-                              item.variantId,
-                              item.quantity + 1
-                            )
-                          }
-                        >
-                          <Add />
-                        </IconButton>
+                      <IconButton
+                        aria-label="Increase quantity"
+                        size="small"
+                        onClick={() => handleQuantityChange(item.variantId, item.quantity + 1)}
+                      >
+                        <Add />
+                      </IconButton>
 
-                        <IconButton
-                          onClick={() => removeItem(item.variantId)}
-                          sx={{marginLeft: 2, color: 'primary.main'}}
-                        >
-                          <Delete />
-                        </IconButton>
-                      </Box>
+                      <IconButton
+                        aria-label="Remove item"
+                        onClick={() => removeItem(item.variantId)}
+                        sx={{ml: 1, color: 'error.main'}}
+                      >
+                        <Delete />
+                      </IconButton>
                     </Box>
 
-                    <Box component="div" sx={{textAlign: 'right'}}>
+                    <Box
+                      component="div"
+                      sx={{textAlign: 'right', gridRow: {sm: 1}, gridColumn: {xs: '1 / -1', sm: 3}}}
+                    >
                       <Typography variant="h6" fontWeight="bold">
                         {formatPrice(
-                          (
-                            parseFloat(item.price.amount) * item.quantity
-                          ).toString(),
+                          (parseFloat(item.price.amount) * item.quantity).toString(),
                           item.price.currencyCode
                         )}
                       </Typography>
@@ -270,15 +245,10 @@ export default function Cart() {
             ))}
           </Box>
 
-          <Box component="div" sx={{width: {xs: '100%', md: 300}}}>
+          <Box component="div" sx={{width: {xs: '100%', md: 344}}}>
             <Card>
               <CardContent>
-                <Typography
-                  variant="h5"
-                  component="h2"
-                  gutterBottom
-                  fontWeight="bold"
-                >
+                <Typography variant="h5" component="h2" gutterBottom>
                   Order Summary
                 </Typography>
 
@@ -291,13 +261,10 @@ export default function Cart() {
                   }}
                 >
                   <Typography variant="body1">
-                    Subtotal ({state.totalQuantity} items)
+                    Subtotal ({state.totalQuantity} {state.totalQuantity === 1 ? 'item' : 'items'})
                   </Typography>
                   <Typography variant="body1" fontWeight="bold">
-                    {formatPrice(
-                      subtotal.toString(),
-                      state.items[0]?.price.currencyCode || 'USD'
-                    )}
+                    {formatPrice(subtotal.toString(), state.items[0]?.price.currencyCode || 'USD')}
                   </Typography>
                 </Box>
 
@@ -308,7 +275,7 @@ export default function Cart() {
                     alignItems: 'center',
                     gap: 1,
                     marginBottom: 1,
-                    color: qualifiesForFreeShipping ? '#22C55E' : '#D4A843',
+                    color: qualifiesForFreeShipping ? 'success.main' : 'secondary.main',
                   }}
                 >
                   {qualifiesForFreeShipping ? (
@@ -326,11 +293,7 @@ export default function Cart() {
                   </Typography>
                 </Box>
 
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  marginBottom={2}
-                >
+                <Typography variant="body2" color="text.secondary" marginBottom={2}>
                   Shipping and taxes calculated at checkout
                 </Typography>
 
@@ -348,10 +311,7 @@ export default function Cart() {
                     Total
                   </Typography>
                   <Typography variant="h6" fontWeight="bold">
-                    {formatPrice(
-                      subtotal.toString(),
-                      state.items[0]?.price.currencyCode || 'USD'
-                    )}
+                    {formatPrice(subtotal.toString(), state.items[0]?.price.currencyCode || 'USD')}
                   </Typography>
                 </Box>
 
@@ -362,29 +322,13 @@ export default function Cart() {
                   fullWidth
                   startIcon={<ShoppingCart />}
                   onClick={handleCheckout}
-                  disabled={
-                    isLoading ||
-                    state.items.some((item) => !item.availableForSale)
-                  }
+                  disabled={isLoading || state.items.some((item) => !item.availableForSale)}
                   sx={{marginBottom: 2}}
                 >
                   {isLoading ? 'Processing...' : 'Proceed to Checkout'}
                 </Button>
 
-                <Button
-                  variant="outlined"
-                  size="small"
-                  fullWidth
-                  onClick={clearCart}
-                  sx={{
-                    color: 'primary.main',
-                    borderColor: 'primary.main',
-                    '&:hover': {
-                      borderColor: 'primary.main',
-                      backgroundColor: 'rgba(219, 0, 7, 0.04)',
-                    },
-                  }}
-                >
+                <Button variant="outlined" size="small" fullWidth onClick={clearCart}>
                   Clear Cart
                 </Button>
               </CardContent>

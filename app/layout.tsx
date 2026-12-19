@@ -1,8 +1,8 @@
-import type {Metadata} from 'next'
+import type {Metadata, Viewport} from 'next'
 import ThemeRegistry from './ThemeRegistry'
 import NavigationLoader from './NavigationLoader'
 import Providers from './Providers'
-import {inter} from '../src/font'
+import {bodyFont, displayFont, jetbrainsMono} from '../src/font'
 import '../styles/globals.css'
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import {Navbar} from '../src/Navbar'
@@ -10,49 +10,39 @@ import {AnnouncementBanner} from '../src/AnnouncementBanner'
 import {AnnouncementModal} from '../src/AnnouncementModal'
 import {CookieConsentBanner} from '../src/CookieConsentBanner'
 import {LOCATIONS} from '../src/constants/locations'
+import {cards, pageMetadata, siteUrl} from '../src/metadata'
+
+const themeColor = '#100C2D'
+export const viewport: Viewport = {themeColor}
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://miamigooners.com'),
-  title:
-    'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
-  description:
-    'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
-  openGraph: {
-    type: 'website',
-    url: 'https://miamigooners.com/',
-    title:
-      'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
+  metadataBase: siteUrl,
+  ...pageMetadata({
+    path: '/',
+    title: 'Miami Gooners - Official Arsenal FC Supporters Club in Miami, FL',
     description:
-      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
-    images: ['https://miamigooners.com/og-image.jpg'],
-    siteName: 'Miami Gooners',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title:
-      'The Official Miami Arsenal FC Supporters Club in Miami, FL - Miami Gooners',
-    description:
-      'Miami Gooners: Official Arsenal FC Supporters Club. We watch all matches at The Bar in Coral Gables. Follow us on instagram and X @miamigooners.',
-    images: ['https://miamigooners.com/og-image.jpg'],
-  },
+      'Join Miami Gooners, the official Arsenal FC supporters club in Miami, for matchdays at The Bar in Coral Gables, events and club merchandise.',
+    image: cards.home,
+  }),
   icons: {
     icon: [
-      {url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png'},
-      {url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png'},
+      {url: '/favicon-32x32.png?v=giralda', sizes: '32x32', type: 'image/png'},
+      {url: '/favicon-16x16.png?v=giralda', sizes: '16x16', type: 'image/png'},
     ],
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon.ico?v=giralda',
+    apple: {url: '/apple-touch-icon.png?v=giralda', sizes: '180x180', type: 'image/png'},
+    other: {rel: 'mask-icon', url: '/safari-pinned-tab.svg?v=giralda', color: '#DC0B25'},
   },
-  manifest: '/site.webmanifest',
+  manifest: '/site.webmanifest?v=giralda',
   other: {
-    'msapplication-TileColor': '#da532c',
-    'theme-color': '#DB0007',
+    'msapplication-TileColor': themeColor,
+    'msapplication-config': '/browserconfig.xml?v=giralda',
   },
 }
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable} ${jetbrainsMono.variable}`}>
       <head>
         <meta name="emotion-insertion-point" content="" />
         <script
@@ -63,8 +53,9 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               '@context': 'https://schema.org',
               '@type': 'SportsClub',
               name: 'Miami Gooners',
-              url: 'https://miamigooners.com',
-              logo: 'https://miamigooners.com/og-image.jpg',
+              url: siteUrl.href,
+              logo: new URL('/android-chrome-512x512.png?v=giralda', siteUrl).href,
+              image: new URL(cards.home.url, siteUrl).href,
               description:
                 'Official Arsenal FC Supporters Club in Miami, FL',
               sameAs: [

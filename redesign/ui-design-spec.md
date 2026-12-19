@@ -1,5 +1,7 @@
 # Miami Gooners -- UI Design Specification
 
+> The [Giralda design system](giralda/README.md) now guides the site. This document records the earlier editorial design.
+
 **Version:** 1.0
 **Date:** 2026-02-28
 **Author:** UI Design Team

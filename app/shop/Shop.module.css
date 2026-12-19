@@ -1,0 +1,70 @@
+.shipping {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--mg-panel);
+  border-bottom: 2px solid var(--mg-rule);
+  text-align: center;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 40px 32px;
+  padding-block: clamp(28px, 4vw, 56px) 80px;
+}
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 600px;
+}
+.product img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 4px solid var(--mg-cream);
+  background: var(--mg-panel);
+  box-shadow: 0 5px var(--mg-rule);
+  margin-bottom: 12px;
+}
+.product:hover img { border-color: var(--mg-gold); }
+.product p { color: var(--mg-muted); flex-grow: 1; }
+.product > span { display: flex; align-items: center; gap: 10px; }
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.title h2 {
+  text-transform: uppercase;
+  font: 400 clamp(1.875rem, 2.65vw, 2.5rem)/1 var(--mg-display);
+}
+.title span { color: var(--mg-gold); font: 700 1.125rem var(--mg-mono); }
+.details {
+  padding-block: calc(var(--header-height) + 32px) 72px;
+}
+.details h1 { line-height: 0.98; }
+.details a:not(:global(.MuiButton-root)) { color: var(--mg-gold); text-decoration: underline; }
+.details fieldset {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 24px 8px;
+}
+.details legend { margin-bottom: 12px; }
+.details fieldset button:disabled {
+  color: var(--mg-muted);
+  border-color: var(--mg-rule);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.details fieldset button { min-width: 48px; }
+.details fieldset button[aria-pressed="true"]:disabled { background: var(--mg-panel); }
+@media (max-width: 530px) {
+  .details fieldset { gap: 6px; }
+  .details fieldset button { min-width: 44px; padding-inline: 8px; gap: 4px; }
+  .shipping { font-size: 0.75rem; letter-spacing: 0.02em; padding-inline: 8px; gap: 8px; }
+}

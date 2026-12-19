@@ -20,7 +20,7 @@ export const PolicyModal = ({open, onClose, title, children}: PolicyModalProps) 
       aria-labelledby="policy-dialog-title"
     >
       <DialogTitle id="policy-dialog-title" sx={{paddingRight: 6}}>
-        <Typography variant="h5" component="div" fontWeight="bold">
+        <Typography variant="h4" component="div">
           {title}
         </Typography>
         <IconButton
@@ -30,7 +30,7 @@ export const PolicyModal = ({open, onClose, title, children}: PolicyModalProps) 
             position: 'absolute',
             right: 8,
             top: 8,
-            color: (theme) => theme.palette.grey[500],
+            color: 'text.secondary',
           }}
         >
           <Close />

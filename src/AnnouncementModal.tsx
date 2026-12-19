@@ -3,7 +3,7 @@ import {Dialog, DialogTitle, DialogContent, DialogActions, IconButton, Button, T
 import {Close} from '@mui/icons-material'
 import {useEffect, useState} from 'react'
 import {Confetti} from './Confetti'
-import {doppler, inter} from './font'
+import {displayFont, bodyFont} from './font'
 
 const STORAGE_KEY = 'miami-gooners-announcement-psg-2026-05-30-v1-dismissed'
 export const ANNOUNCEMENT_EXPIRY = new Date('2026-05-30T20:00:00Z').getTime()
@@ -55,11 +55,11 @@ export const AnnouncementModal = () => {
         <Typography
           component="div"
           sx={{
-            fontFamily: doppler.style.fontFamily,
-            textTransform: 'lowercase',
+            fontFamily: displayFont.style.fontFamily,
+            textTransform: 'uppercase',
             color: '#fff',
             fontSize: {xs: '1.5rem', sm: '2rem'},
-            fontWeight: 700,
+            fontWeight: 400,
             lineHeight: 1.1,
           }}
         >
@@ -72,44 +72,44 @@ export const AnnouncementModal = () => {
             position: 'absolute',
             right: 8,
             top: 8,
-            color: (theme) => theme.palette.grey[500],
+            color: 'text.secondary',
           }}
         >
           <Close />
         </IconButton>
       </DialogTitle>
-      <DialogContent dividers sx={{fontFamily: inter.style.fontFamily}}>
-        <Typography paragraph sx={{fontFamily: inter.style.fontFamily}}>
+      <DialogContent dividers sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
           Saturday is the biggest day in Arsenal’s modern history as we watch the boys go for the Champions League
           trophy against PSG, and we are expecting our largest turnout ever at The Bar.
         </Typography>
-        <Typography paragraph sx={{fontFamily: inter.style.fontFamily}}>
+        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
           Kickoff is at <Box component="span" sx={{fontWeight: 700}}>12:00 PM</Box>. Doors for admission will open at{' '}
           <Box component="span" sx={{fontWeight: 700}}>11:30 AM sharp</Box>. Because of capacity limitations (roughly
           200 total), entry will be <Box component="span" sx={{fontWeight: 700}}>FIRST COME, FIRST SERVED</Box>.
         </Typography>
-        <Typography paragraph sx={{fontFamily: inter.style.fontFamily}}>
+        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
           The Bar will have the game on inside, on the back patio, and on the 65’’ TV in the front window for overflow
           viewing on Giralda.
         </Typography>
         <Typography
           paragraph
           sx={{
-            fontFamily: inter.style.fontFamily,
+            fontFamily: bodyFont.style.fontFamily,
             fontWeight: 700,
-            color: '#DB0007',
+            color: 'var(--mg-rose)',
           }}
         >
           ENTRY WILL BE THROUGH THE FRONT DOOR ONLY AND THERE WILL BE BOUNCERS ENFORCING CAPACITY. AN ORDERLY LINE MUST
           BE FORMED TO ENSURE FAIR ENTRY.
         </Typography>
-        <Typography sx={{fontFamily: inter.style.fontFamily, fontWeight: 600, mb: 1}}>
+        <Typography sx={{fontFamily: bodyFont.style.fontFamily, fontWeight: 600, mb: 1}}>
           A few important notes for everyone attending:
         </Typography>
         <Box
           component="ul"
           sx={{
-            fontFamily: inter.style.fontFamily,
+            fontFamily: bodyFont.style.fontFamily,
             listStyle: 'none',
             pl: 0,
             m: 0,
@@ -127,9 +127,9 @@ export const AnnouncementModal = () => {
               top: '0.6em',
               width: 8,
               height: 8,
-              borderRadius: '50%',
-              backgroundColor: '#DB0007',
-              boxShadow: '0 0 0 2px rgba(219, 0, 7, 0.2)',
+              borderRadius: 0,
+              backgroundColor: 'var(--mg-red)',
+              boxShadow: '0 2px var(--mg-base)',
             },
           }}
         >
@@ -139,13 +139,13 @@ export const AnnouncementModal = () => {
           <li>No pets for this match.</li>
           <li>We strongly caution against bringing young children due to the expected crowd size and atmosphere.</li>
         </Box>
-        <Typography paragraph sx={{fontFamily: inter.style.fontFamily}}>
+        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
           We’ve worked closely with the team at The Bar to maximize capacity and create the best possible experience for
           the community while keeping everyone safe.
         </Typography>
-        <Typography paragraph sx={{fontFamily: inter.style.fontFamily}}>
+        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
           One match away from the European crown.{' '}
-          <Box component="span" sx={{fontWeight: 700, color: '#D4A843'}}>
+          <Box component="span" sx={{fontWeight: 700, color: 'var(--mg-gold)'}}>
             LET’S FUCKING PARTY!!!! ❤️🏆🤍
           </Box>
         </Typography>

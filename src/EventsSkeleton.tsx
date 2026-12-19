@@ -1,29 +1,25 @@
 'use client'
-import {Container, Skeleton, Box} from '@mui/material'
-import Grid from '@mui/material/Grid2'
+import {Skeleton} from '@mui/material'
 
 export function EventsSkeleton() {
   return (
-    <Container>
-      <Box sx={{display: 'flex', flexDirection: 'column', gap: 2, pt: 8}}>
-        <Skeleton variant="text" width="60%" height={48} />
-        <Skeleton variant="text" width="80%" height={28} />
-        <Skeleton variant="text" width={240} height={40} />
-        <Grid container spacing={2} mt={2}>
-          {Array.from({length: 6}).map((_, i) => (
-            <Grid key={i} size={{xs: 12, md: 6}}>
-              <Skeleton
-                variant="rectangular"
-                height={280}
-                sx={{
-                  borderRadius: '12px',
-                  bgcolor: '#1A1A1E',
-                }}
-              />
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
-    </Container>
+    <div
+      id="matches"
+      className="mg-wrap"
+      role="status"
+      aria-label="Loading fixtures"
+      style={{paddingBlock: 56}}
+    >
+      <Skeleton variant="text" width="45%" height={64} />
+      <Skeleton variant="rectangular" height={44} sx={{mb: 3}} />
+      {Array.from({length: 6}, (_, i) => (
+        <Skeleton
+          key={i}
+          variant="rectangular"
+          height={96}
+          sx={{mb: 0.5, bgcolor: 'background.paper'}}
+        />
+      ))}
+    </div>
   )
 }

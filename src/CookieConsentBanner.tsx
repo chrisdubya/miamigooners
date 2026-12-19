@@ -10,7 +10,7 @@ import {
   updateGtagConsent,
   writeConsent,
 } from './utils/consent'
-import {inter} from './font'
+import {bodyFont} from './font'
 
 export const CookieConsentBanner = () => {
   const [visible, setVisible] = useState(false)
@@ -26,13 +26,17 @@ export const CookieConsentBanner = () => {
     }
     const apply = () => {
       const height = bannerRef.current?.offsetHeight
-      if (height) document.body.style.paddingBottom = `${height}px`
+      if (height) {
+        document.body.style.paddingBottom = `${height}px`
+        document.body.style.setProperty('--cookie-banner-height', `${height}px`)
+      }
     }
     apply()
     window.addEventListener('resize', apply)
     return () => {
       window.removeEventListener('resize', apply)
       document.body.style.removeProperty('padding-bottom')
+      document.body.style.removeProperty('--cookie-banner-height')
     }
   }, [visible])
 
@@ -75,9 +79,9 @@ export const CookieConsentBanner = () => {
           left: 0,
           right: 0,
           zIndex: 1200,
-          backgroundColor: '#111113',
-          borderTop: '1px solid #2E2E38',
-          boxShadow: '0 -8px 32px rgba(0,0,0,0.5)',
+          backgroundColor: 'var(--mg-panel)',
+          borderTop: '2px solid var(--mg-edge)',
+          boxShadow: '0 -4px var(--mg-ink)',
           px: {xs: 2, md: 4},
           py: {xs: 2, md: 2.5},
           display: 'flex',
@@ -85,15 +89,15 @@ export const CookieConsentBanner = () => {
           alignItems: {xs: 'stretch', md: 'center'},
           justifyContent: 'center',
           gap: {xs: 1.5, md: 3},
-          fontFamily: inter.style.fontFamily,
+          fontFamily: bodyFont.style.fontFamily,
           animation: 'fadeSlideUp 0.3s ease-out',
         }}
       >
         <Typography
           sx={{
-            fontFamily: inter.style.fontFamily,
+            fontFamily: bodyFont.style.fontFamily,
             fontSize: {xs: '0.8125rem', md: '0.875rem'},
-            color: '#A1A1AA',
+            color: 'var(--mg-muted)',
             lineHeight: 1.5,
             maxWidth: 640,
           }}
@@ -107,7 +111,7 @@ export const CookieConsentBanner = () => {
               background: 'none',
               border: 'none',
               padding: 0,
-              color: '#D4A843',
+              color: 'var(--mg-gold)',
               fontFamily: 'inherit',
               fontSize: 'inherit',
               cursor: 'pointer',
