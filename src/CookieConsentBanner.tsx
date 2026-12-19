@@ -26,13 +26,17 @@ export const CookieConsentBanner = () => {
     }
     const apply = () => {
       const height = bannerRef.current?.offsetHeight
-      if (height) document.body.style.paddingBottom = `${height}px`
+      if (height) {
+        document.body.style.paddingBottom = `${height}px`
+        document.body.style.setProperty('--cookie-banner-height', `${height}px`)
+      }
     }
     apply()
     window.addEventListener('resize', apply)
     return () => {
       window.removeEventListener('resize', apply)
       document.body.style.removeProperty('padding-bottom')
+      document.body.style.removeProperty('--cookie-banner-height')
     }
   }, [visible])
 

@@ -1,0 +1,565 @@
+.hero {
+  --available-height: calc(100svh - var(--cookie-banner-height, 0px));
+  --scene-width: clamp(78vw, var(--available-height) * 1.72, 120vw);
+  --control-edge: clamp(16px, 2.4vw, 48px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(45vw, var(--available-height), 68vw);
+  padding: calc(64px + 1.5vw + var(--announcement-banner-height, 0px)) 0 calc(var(--scene-width) * 0.32);
+  background: #100c2d;
+  color: white;
+}
+
+.scene {
+  container-type: inline-size;
+  position: absolute;
+  right: min(0px, (100vw - var(--scene-width)) * 0.37);
+  mask-image: linear-gradient(90deg, transparent, black 15%);
+  bottom: 0;
+  width: var(--scene-width);
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.scene[data-ready='true'] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene[data-dragging='true'], .scene[data-dragging='true'] * {
+  cursor: grabbing;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 59% 53% at 16% 20%, #0c082de8 5%, #0f093899 46%, transparent 78%),
+    linear-gradient(90deg, #09062177, transparent 18%);
+}
+
+.stars {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 70% 0 0;
+  z-index: -1;
+  background: url('/images/hero/stars.png') repeat 50% 0 / 530px auto;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(90deg, #0008, transparent);
+  animation: glow 4s steps(8) infinite alternate;
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 5% 11% at var(--light-lamp), #ffbc506b, transparent),
+    radial-gradient(ellipse 7% 6% at var(--light-door), #ffae3255, transparent),
+    radial-gradient(ellipse 8% 11% at var(--light-window), #ff7c252e, transparent),
+    radial-gradient(ellipse 5% 11% at var(--light-patio), #ffb53a70, transparent);
+  animation: glow 2.4s steps(6) infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+.intro {
+  width: min(35vw, 39rem);
+  margin-left: clamp(5vw, 50vw - 36rem, 9vw);
+}
+
+.intro img {
+  width: min(100%, var(--available-height) * 0.58);
+  image-rendering: pixelated;
+  margin-left: -1.3%;
+  filter: drop-shadow(0 5px 0 #0c052a60);
+}
+
+.intro p {
+  margin-top: clamp(10px, 0.9vw, 20px);
+  font-size: clamp(0.94rem, 1.5vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+  text-shadow: 0 2px 3px #0c0627, 0 0 15px #110620;
+}
+
+.actions {
+  display: flex;
+  gap: clamp(14px, 1.5vw, 26px);
+  margin-top: clamp(18px, 1.6vw, 36px);
+}
+
+.actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  min-height: 46px;
+  padding: 0.75em 1.5em;
+  font-size: clamp(0.875rem, 1.15vw, 1.125rem);
+  line-height: 1.3;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  background: #150e36f5;
+  border: 3px solid #fff7e7;
+  box-shadow: 0 4px #9679ad, 0 7px #12082b;
+}
+
+.actions button {
+  background: #dc0b25;
+  border-color: #ff4350;
+  box-shadow: 0 4px #8b092a, 0 7px #12082b;
+}
+
+.actions a:hover { background: #38215d; }
+.actions button:hover { background: #fc1d33; }
+.actions > :active { transform: translateY(3px); }
+
+.hero :focus-visible {
+  outline: 3px solid #ffdf69;
+  outline-offset: 7px;
+}
+
+.play {
+  width: 0.8em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(0 0, 25% 0, 25% 14%, 50% 14%, 50% 29%, 75% 29%, 75% 43%, 100% 43%, 100% 57%, 75% 57%, 75% 71%, 50% 71%, 50% 86%, 25% 86%, 25% 100%, 0 100%);
+}
+
+.pause {
+  width: 14px;
+  height: 16px;
+  border-inline: 5px solid;
+}
+
+.motion, .rally, .orbit {
+  position: absolute;
+  bottom: clamp(12px, 100% - var(--available-height) + 12px, var(--scene-width) * 0.13 - 44px);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0c082de6;
+  color: #fff7ed;
+  cursor: pointer;
+  border: 2px solid #ffffff90;
+  touch-action: manipulation;
+}
+
+.orbit {
+  left: var(--control-edge);
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  font-weight: 700;
+}
+
+.orbit button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.orbit button:nth-child(2) {
+  gap: 8px;
+  padding: 0 12px;
+  border-inline: 2px solid #ffffff45;
+  min-width: calc(14ch + 60px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.orbit button:is(:first-child, :last-child) span {
+  width: 10px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(0 40%, 32% 40%, 32% 20%, 65% 20%, 65% 0, 100% 0, 100% 29%, 68% 29%, 68% 71%, 100% 71%, 100% 100%, 65% 100%, 65% 80%, 32% 80%, 32% 60%, 0 60%);
+}
+
+.orbit button:last-child span { transform: scaleX(-1); }
+.orbit button:hover { background: #311948; color: #ffdf69; }
+.orbit button:active { background: #ad0824; }
+.orbit button:focus-visible { outline-offset: -3px; }
+
+.motion {
+  right: var(--control-edge);
+  width: 44px;
+}
+
+.rally {
+  right: calc(var(--control-edge) + 54px);
+  padding: 0 14px;
+  gap: 9px;
+  text-transform: uppercase;
+  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rally::before {
+  content: '';
+  width: 26px;
+  height: 21px;
+  background: url('/images/hero/megaphone.png') no-repeat center / contain;
+  image-rendering: pixelated;
+}
+
+.motion:hover, .rally:hover {
+  background: #311948;
+  border-color: #fff7ed;
+}
+
+.rally:active {
+  background: #ad0824;
+}
+
+.venue {
+  position: absolute;
+  left: calc(var(--sign-x) - 6%);
+  top: calc(var(--sign-y) - 7%);
+  width: 12%;
+  height: 14%;
+  pointer-events: auto;
+}
+
+.venue::before {
+  content: '';
+  position: absolute;
+  bottom: 95%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(19px, 1.95cqw, 38px);
+  aspect-ratio: 15 / 18;
+  background: url('/images/hero/pin.png') no-repeat center / contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 #180f3880);
+}
+
+.venue span {
+  position: absolute;
+  bottom: calc(100% + clamp(24px, 2.4cqw, 48px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff7df;
+  color: #140c2d;
+  font-size: clamp(0.75rem, 1.05cqw, 1.1rem);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.35em 0.65em;
+  border: 2px solid;
+  box-shadow: 0 3px 0 #140c2d;
+  visibility: hidden;
+}
+
+.venue:hover span, .venue:focus-visible span {
+  visibility: visible;
+}
+
+/* Cut out the right door jamb and lintel so supporters pass behind them. */
+.plaza {
+  --entry: 8%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 8%, black 13%);
+  clip-path: polygon(var(--entry) 0, 55% 0, var(--lintel), var(--jamb), var(--threshold), 100% 61.6%, 100% 100%, var(--entry) 100%);
+}
+
+/* Ground coordinates in hundredths of the full illustration width (cqw).
+   Anchor the walk at the planted foot, not the sprite's bottom edge. */
+.supporter {
+  --trip: 14.4s;
+  --delay: calc(var(--trip) * var(--start) * -1);
+  position: absolute;
+  width: 6.5%;
+  aspect-ratio: 40 / 56;
+  left: -3.25%;
+  bottom: calc(100% - 1cqw);
+  transform-origin: 50% 89%;
+  animation: arrive var(--trip) linear var(--delay) infinite;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes arrive {
+  0% { transform: var(--enter); }
+  64% { transform: var(--corner); }
+  94% { transform: var(--door); }
+  100% { transform: var(--inside); }
+}
+
+.supporter::before, .supporter::after {
+  content: '';
+  position: absolute;
+}
+
+.supporter::before {
+  inset: 82% 13% 4%;
+  background: #270e3d70;
+  clip-path: polygon(15% 0, 85% 0, 85% 14%, 95% 14%, 95% 32%, 100% 32%, 100% 68%, 95% 68%, 95% 86%, 85% 86%, 85% 100%, 15% 100%, 15% 86%, 5% 86%, 5% 68%, 0 68%, 0 32%, 5% 32%, 5% 14%, 15% 14%);
+}
+
+/* A 56 × 72 frame adds 8px at either side and 16px above the 40 × 56
+   walking figure for the scarf, keeping the feet on the same path. */
+.supporter::after {
+  inset: calc(-16 / 56 * 100%) -20% 0;
+  background: url('/images/hero/giralda-supporters.png') no-repeat;
+  background-size: 800% 1600%;
+  image-rendering: pixelated;
+  animation:
+    walk var(--stride) steps(8) var(--delay) infinite,
+    turn var(--trip) step-end var(--delay) infinite;
+}
+
+.supporter[data-cheering]::after {
+  animation-name: walk, liftScarf;
+}
+
+@media (hover: hover) {
+  .supporter:hover::after {
+    filter: drop-shadow(2px 0 #ffdf69) drop-shadow(-2px 0 #ffdf69) drop-shadow(0 -2px #ffdf69);
+  }
+}
+
+.chant {
+  position: absolute;
+  left: -5%;
+  bottom: 126%;
+  width: 110%;
+  aspect-ratio: 37 / 18;
+  background: url('/images/hero/chant.png') no-repeat center / contain;
+  image-rendering: pixelated;
+  animation: cheer var(--trip) step-end var(--delay) infinite;
+}
+
+@keyframes cheer {
+  0%, 81% { visibility: hidden; }
+  67% { visibility: visible; }
+}
+
+/* Background percentages use the full sheet minus the visible frame. */
+@keyframes walk {
+  to { background-position-x: calc(800% / 7); }
+}
+
+@keyframes turn {
+  0% { background-position-y: calc(var(--row) * 100% / 15); }
+  64% { background-position-y: calc((var(--row) + 1) * 100% / 15); }
+}
+
+/* Rows 12–13 hold the scarf overhead, 14–15 lift and lower it. */
+@keyframes liftScarf {
+  0% { background-position-y: calc(var(--row) * 100% / 15); }
+  40% { background-position-y: calc(1400% / 15); }
+  41% { background-position-y: calc(1200% / 15); }
+  64% { background-position-y: calc(1300% / 15); }
+  82% { background-position-y: 100%; }
+  83% { background-position-y: calc((var(--row) + 1) * 100% / 15); }
+}
+
+/* Hold the exact walking frame under each reaction, then resume it. */
+.plaza[data-rally='true'] .supporter,
+.plaza[data-rally='true'] .supporter::after,
+.plaza[data-rally='true'] .chant {
+  animation-play-state: paused;
+}
+
+.plaza[data-rally='true'] .supporter::after,
+.plaza[data-rally='true'] .chant {
+  opacity: 0;
+}
+
+.cheer {
+  position: absolute;
+  inset: -50% -20% 0;
+  background: url('/images/hero/cheer.png') no-repeat 0 calc(var(--row) * 10%) / 800% 600%;
+  image-rendering: pixelated;
+  animation: walk 720ms steps(8) 2;
+}
+
+.shout {
+  position: absolute;
+  pointer-events: none;
+  width: var(--width);
+  aspect-ratio: 63 / 18;
+  left: max(19%, var(--x));
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+}
+
+.shout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/hero/chants.png') no-repeat var(--column) var(--line) / 200% 400%;
+}
+
+.shout::before {
+  content: '';
+  position: absolute;
+  width: 262%;
+  aspect-ratio: 144 / 100;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -42%);
+  background: url('/images/hero/burst.png') no-repeat 0 0 / 2000% 100%;
+  animation: burst 1.6s steps(20) forwards;
+}
+
+@keyframes burst {
+  to { background-position-x: calc(2000% / 19); }
+}
+
+.hero[data-paused='true'] *,
+.hero[data-paused='true'] *::before,
+.hero[data-paused='true'] *::after {
+  animation-play-state: paused;
+}
+
+.hero[data-paused='true'] .cheer {
+  animation: none;
+  background-position-x: calc(300% / 7);
+}
+
+.hero[data-paused='true'] .shout::before {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .intro { width: 36vw; }
+  .intro p { font-size: 0.875rem; margin-top: 8px; }
+  .actions { gap: 10px; margin-top: 16px; }
+  .actions > * { font-size: 0.75rem; padding: 0.6em 0.7em; min-height: 42px; }
+}
+
+@media (min-width: 561px) and (max-height: 460px) {
+  .hero { padding-top: calc(72px + var(--announcement-banner-height, 0px)); }
+  .intro { width: max(36vw, 236px); }
+  .intro img { width: 25vw; }
+  .actions { margin-top: 12px; }
+  .motion, .rally, .orbit {
+    bottom: clamp(12px, 100% - var(--available-height) + 12px, var(--scene-width) * 0.215 - 44px);
+  }
+}
+
+@media (min-width: 561px) and (max-width: 680px) and (max-height: 360px) {
+  .motion, .rally {
+    top: calc(76px + var(--announcement-banner-height, 0px));
+    bottom: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .orbit button:nth-child(2) { min-width: 44px; padding: 0 8px; }
+  .orbit button:nth-child(2) span { display: none; }
+}
+
+@media (max-width: 414px) {
+  .hero { --control-edge: 10px; }
+  .orbit button, .orbit button:nth-child(2) { min-width: 40px; }
+  .rally { padding: 0 8px; gap: 5px; right: calc(var(--control-edge) + 50px); }
+}
+
+@media (max-width: 359px) {
+  .rally { padding-inline: 4px; }
+  .rally::before { display: none; }
+}
+
+@media (max-aspect-ratio: 6/5), (max-width: 560px) {
+  .hero {
+    --scene-width: clamp(125vw, var(--available-height) * 0.94, 178vw);
+    justify-content: center;
+    min-height: min(90svh, var(--available-height));
+    padding-top: calc(76px + var(--announcement-banner-height, 0px));
+    padding-bottom: calc(var(--scene-width) * 0.46);
+    background: linear-gradient(#0e0a2c, #261352 55%, #120c31);
+  }
+
+  .hero::before { display: none; }
+  .scene {
+    right: auto;
+    left: 70%;
+    transform: translateX(-70%);
+    mask-image: linear-gradient(transparent, black 26%);
+  }
+
+  .stars {
+    inset: 0 0 40%;
+    mask-image: linear-gradient(black 35%, transparent);
+  }
+
+  .plaza { --entry: 0%; mask-image: none; }
+  .shout { left: max(calc(70% - 70vw + var(--width) / 2 + 6px), var(--x)); }
+  .intro {
+    width: min(86vw, 31rem);
+    margin: 12px 0 36px;
+    text-align: center;
+  }
+
+  .intro img { margin: 0; width: 100%; }
+  .intro p { font-size: clamp(1rem, 4.6vw, 1.3rem); margin-top: 14px; }
+  .actions { justify-content: center; gap: 14px; margin-top: 24px; }
+  .actions > * { padding-inline: clamp(8px, 3.5vw, 24px); font-size: 0.875rem; min-height: 46px; }
+}
+
+@media (max-width: 560px) and (max-height: 750px) {
+  .hero {
+    --scene-width: clamp(max(108vw, 414px), var(--available-height) * 0.91, 174vw);
+    padding-top: calc(72px + var(--announcement-banner-height, 0px));
+    padding-bottom: calc(var(--scene-width) * 0.42);
+  }
+  .intro { margin: 0 0 36px; }
+  .venue span {
+    left: calc(50% - 16px);
+    bottom: 75%;
+    transform: translateX(-100%);
+  }
+  .intro img { width: min(100%, var(--available-height) * 0.54); margin-inline: auto; }
+  .intro p { margin-top: 10px; font-size: 1rem; }
+  .actions { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion, .chant { display: none; }
+  .rally { right: var(--control-edge); }
+  .cheer { animation: none; background-position-x: calc(300% / 7); }
+  .shout::before { display: none; }
+  .lights, .stars { animation: none; }
+  .supporter, .supporter::after {
+    animation-duration: var(--trip) !important;
+    animation-play-state: paused;
+    animation-iteration-count: infinite !important;
+  }
+  .supporter::after { animation-name: turn; animation-timing-function: step-end; }
+  .supporter[data-cheering]::after { animation-name: liftScarf; }
+  .supporter:nth-child(even)::after { background-position-x: calc(400% / 7); }
+}
