@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, ShaderMaterial,
+  BufferGeometry, DoubleSide, Float32BufferAttribute, LinearFilter, Mesh, ShaderMaterial,
   MirroredRepeatWrapping, OrthographicCamera, Scene, ShapeUtils, Texture,
   Vector2, WebGLRenderer,
 } from 'three'
@@ -202,6 +202,10 @@ export function createPlaza(canvas: HTMLCanvasElement, image: HTMLImageElement) 
   const renderer = new WebGLRenderer({canvas, context})
   renderer.setSize(width, height, false)
   const texture = new Texture(image)
+  // The canvas renders at the artwork's native resolution. Three r170 sizes
+  // mipmaps from the displayed width, which can exceed the texture's limit.
+  texture.generateMipmaps = false
+  texture.minFilter = LinearFilter
   texture.wrapS = texture.wrapT = MirroredRepeatWrapping
   texture.needsUpdate = true
   // The art already contains its night lighting. Separate the green and gold
