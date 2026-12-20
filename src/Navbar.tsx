@@ -70,7 +70,7 @@ export function Navbar() {
         anchor="right"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
-        PaperProps={{className: styles.drawer}}
+        slotProps={{paper: {className: styles.drawer}}}
       >
         <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{alignSelf: 'end'}}>
           <Close />

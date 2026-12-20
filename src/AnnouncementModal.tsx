@@ -79,22 +79,22 @@ export const AnnouncementModal = () => {
         </IconButton>
       </DialogTitle>
       <DialogContent dividers sx={{fontFamily: bodyFont.style.fontFamily}}>
-        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography sx={{mb: 2, fontFamily: bodyFont.style.fontFamily}}>
           Saturday is the biggest day in Arsenal’s modern history as we watch the boys go for the Champions League
           trophy against PSG, and we are expecting our largest turnout ever at The Bar.
         </Typography>
-        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography sx={{mb: 2, fontFamily: bodyFont.style.fontFamily}}>
           Kickoff is at <Box component="span" sx={{fontWeight: 700}}>12:00 PM</Box>. Doors for admission will open at{' '}
           <Box component="span" sx={{fontWeight: 700}}>11:30 AM sharp</Box>. Because of capacity limitations (roughly
           200 total), entry will be <Box component="span" sx={{fontWeight: 700}}>FIRST COME, FIRST SERVED</Box>.
         </Typography>
-        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography sx={{mb: 2, fontFamily: bodyFont.style.fontFamily}}>
           The Bar will have the game on inside, on the back patio, and on the 65’’ TV in the front window for overflow
           viewing on Giralda.
         </Typography>
         <Typography
-          paragraph
           sx={{
+            mb: 2,
             fontFamily: bodyFont.style.fontFamily,
             fontWeight: 700,
             color: 'var(--mg-rose)',
@@ -139,11 +139,11 @@ export const AnnouncementModal = () => {
           <li>No pets for this match.</li>
           <li>We strongly caution against bringing young children due to the expected crowd size and atmosphere.</li>
         </Box>
-        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography sx={{mb: 2, fontFamily: bodyFont.style.fontFamily}}>
           We’ve worked closely with the team at The Bar to maximize capacity and create the best possible experience for
           the community while keeping everyone safe.
         </Typography>
-        <Typography paragraph sx={{fontFamily: bodyFont.style.fontFamily}}>
+        <Typography sx={{mb: 2, fontFamily: bodyFont.style.fontFamily}}>
           One match away from the European crown.{' '}
           <Box component="span" sx={{fontWeight: 700, color: 'var(--mg-gold)'}}>
             LET’S FUCKING PARTY!!!! ❤️🏆🤍
