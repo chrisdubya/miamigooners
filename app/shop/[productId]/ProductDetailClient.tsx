@@ -5,7 +5,7 @@ import {Footer} from '../../../src/Footer'
 import styles from '../Shop.module.css'
 import {ProductImageGallery} from '../../../src/ProductImageGallery'
 import {CartButton} from '../../../src/CartButton'
-import Grid from '@mui/material/Grid2'
+import Grid from '@mui/material/Grid'
 import {ArrowBack, ShoppingCart, LocalShipping} from '@mui/icons-material'
 import {ShopifyProduct, formatPrice} from '../../../src/utils/shopify'
 import {FREE_SHIPPING_MESSAGE} from '../../../src/constants/shipping'
@@ -129,7 +129,7 @@ export default function ProductDetailClient({product}: {product: ShopifyProduct}
 
               <Typography
                 variant="body1"
-                paragraph
+                sx={{mb: 2}}
                 component="div"
                 dangerouslySetInnerHTML={{__html: product.descriptionHtml}}
               />

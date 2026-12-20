@@ -3,22 +3,22 @@ import {Typography, Link} from '@mui/material'
 export const PrivacyPolicy = () => {
   return (
     <>
-      <Typography variant="body2" color="text.secondary" paragraph>
+      <Typography variant="body2" color="text.secondary" sx={{mb: 2}}>
         Last updated: August 8, 2026
       </Typography>
 
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Miami Gooners is the official Arsenal FC supporters club in Miami, Florida. We operate miamigooners.com, including our match listings, matchday photo gallery, and online shop (together, the "Services"). This Privacy Policy describes how we collect, use, and disclose your personal information when you visit or use the Services, buy merchandise from us, or otherwise communicate with us. Our shop is powered by Shopify, and when you buy something you complete your order on Shopify's own checkout pages (see "Relationship with Shopify" below).
       </Typography>
 
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Please read this Privacy Policy carefully. By using and accessing any of the Services, you acknowledge that you have read this Privacy Policy and understand the collection, use, and disclosure of your information as described in this Privacy Policy.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Personal Information We Collect or Process
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         When we use the term "personal information," we are referring to information that identifies or can reasonably be linked to you or another person. Personal information does not include information that is collected anonymously or that has been de-identified, so that it cannot identify or be reasonably linked to you. We may collect or process the following categories of personal information, including inferences drawn from this personal information, depending on how you interact with the Services, where you live, and as permitted or required by applicable law:
       </Typography>
 
@@ -32,10 +32,10 @@ export const PrivacyPolicy = () => {
         <li>Usage information including information regarding your interaction with the Services, including how and when you interact with or navigate the Services.</li>
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Personal Information Sources
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         We may collect personal information from the following sources:
       </Typography>
       <Typography component="ul" sx={{paddingLeft: 2}}>
@@ -45,10 +45,10 @@ export const PrivacyPolicy = () => {
         <li>From our partners or other third parties.</li>
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         How We Use Your Personal Information
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Depending on how you interact with us or which of the Services you use, we may use personal information for the following purposes:
       </Typography>
       <Typography component="ul" sx={{paddingLeft: 2}}>
@@ -58,10 +58,10 @@ export const PrivacyPolicy = () => {
         <li><strong>Legal Reasons.</strong> We use your personal information to comply with applicable law or respond to valid legal process, including requests from law enforcement or government agencies, to investigate or participate in civil discovery, potential or actual litigation, or other adversarial legal proceedings, and to enforce or investigate potential violations of our terms or policies.</li>
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         How We Disclose Personal Information
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         In certain circumstances, we may disclose your personal information to third parties for legitimate purposes subject to this Privacy Policy. Such circumstances may include:
       </Typography>
       <Typography component="ul" sx={{paddingLeft: 2}}>
@@ -70,20 +70,20 @@ export const PrivacyPolicy = () => {
         <li>In connection with a business transaction such as a merger or bankruptcy, to comply with any applicable legal obligations (including to respond to subpoenas, search warrants and similar requests), to enforce any applicable policies, and to protect or defend the Services, our rights, and the rights of our users or others.</li>
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Relationship with Shopify
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         miamigooners.com is hosted on Vercel, not on Shopify. Shopify powers our online shop: we use it to look up product and price information, and it hosts the checkout. While you are browsing the shop on this website, you are not sending anything to Shopify beyond the items you put in your cart. When you select "Proceed to Checkout" you leave miamigooners.com and continue on Shopify's own checkout pages, where Shopify collects your contact, shipping and payment details directly. From that point Shopify is responsible for processing your personal information, including responding to requests to exercise your rights over it, and its own privacy policy applies. Shopify may transfer and process that information in countries other than where you reside. To learn more about how Shopify uses your personal information and any rights you may have, you can visit the{' '}
         <Link href="https://www.shopify.com/legal/privacy/customers" target="_blank" rel="noopener noreferrer">
           Shopify Consumer Privacy Policy
         </Link>.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Cookies and Similar Technologies
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         We use a small number of cookies and similar browser storage technologies on miamigooners.com. Some are necessary for the site to function; analytics cookies are only set if you choose to accept them.
       </Typography>
       <Typography component="ul" sx={{paddingLeft: 2}}>
@@ -93,52 +93,52 @@ export const PrivacyPolicy = () => {
         <li><strong>Announcement dismissal: functional, stored until cleared.</strong> Remembers that you have closed a site announcement.</li>
         <li><strong>Vercel Speed Insights: no cookies.</strong> Our hosting provider collects anonymous page performance measurements. It sets no cookies and does not identify you.</li>
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Three features load content from other companies only when you ask for them. Playing a match video in our photo gallery loads a video player from Google Drive, selecting "Show map" in the “Where We Watch” section loads Google Maps, and starting checkout takes you to Shopify's own checkout pages. Each may set its own cookies at that point, governed by Google's and Shopify's privacy policies rather than this one.
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         You can change your choice at any time using the <strong>Cookie Preferences</strong> link at the bottom of any page, or by clearing the site data in your browser settings.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Matchday Photos
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         We publish photographs and videos taken at our matchday events and other club gatherings in the matchday photo gallery on this website. These images are taken in a public or semi-public venue and may show people who attended, including you. We do not display contributors' names or email addresses alongside the photos. The images are stored in Google Drive and served through Google Cloud Storage.
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         If you appear in a photograph and would like it removed, or you contributed photos and want your credit changed or taken down, email us at{' '}
         <Link href="mailto:info@miamigooners.com">info@miamigooners.com</Link> and we will remove it.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Third Party Websites and Links
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         The Services may provide links to websites or other online platforms operated by third parties. If you follow links to sites not affiliated or controlled by us, you should review their privacy and security policies and other terms and conditions. We do not guarantee and are not responsible for the privacy or security of such sites, including the accuracy, completeness, or reliability of information found on these sites. Information you provide on public or semi-public venues, including information you share on third-party social networking platforms may also be viewable by other users of the Services and/or users of those third-party platforms without limitation as to its use by us or by a third party. Our inclusion of such links does not, by itself, imply any endorsement of the content on such platforms or of their owners or operators, except as disclosed on the Services.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Children's Data
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         The Services are not intended to be used by children, and we do not knowingly collect any personal information about children under the age of majority in your jurisdiction. If you are the parent or guardian of a child who has provided us with their personal information, you may contact us using the contact details set out below to request that it be deleted. As of the Effective Date of this Privacy Policy, we do not have actual knowledge that we "share" or "sell" (as those terms are defined in applicable law) personal information of individuals under 16 years of age.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Security and Retention of Your Information
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Please be aware that no security measures are perfect or impenetrable, and we cannot guarantee "perfect security." In addition, any information you send to us may not be secure while in transit. We recommend that you do not use unsecure channels to communicate sensitive or confidential information to us.
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         How long we retain your personal information depends on different factors, such as whether we need the information to provide you with Services, comply with legal obligations, resolve disputes or enforce other applicable contracts and policies.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Your Rights and Choices
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Depending on where you live, you may have some or all of the rights listed below in relation to your personal information. However, these rights are not absolute, may apply only in certain circumstances and, in certain cases, we may decline your request as permitted by law.
       </Typography>
       <Typography component="ul" sx={{paddingLeft: 2}}>
@@ -153,44 +153,44 @@ export const PrivacyPolicy = () => {
         </li>
         <li><strong>Email We Send You.</strong> We do not run email marketing campaigns and we do not have a newsletter. If you buy something, Shopify sends you transactional email about that order: order confirmation, shipping and delivery updates, and any return you request. If we ever start sending promotional email, it will include an unsubscribe option.</li>
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         You may exercise any of these rights where indicated on the Services or by contacting us using the contact details provided below. To learn more about how Shopify uses your personal information and any rights you may have, including rights related to data processed by Shopify, you can visit{' '}
         <Link href="https://privacy.shopify.com/en" target="_blank" rel="noopener noreferrer">
           https://privacy.shopify.com/en
         </Link>.
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         We will not discriminate against you for exercising any of these rights. We may need to verify your identity before we can process your requests, as permitted or required under applicable law. In accordance with applicable laws, you may designate an authorized agent to make requests on your behalf to exercise your rights. Before accepting such a request from an agent, we will require that the agent provide proof you have authorized them to act on your behalf, and we may need you to verify your identity directly with us. We will respond to your request in a timely manner as required under applicable law.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Complaints
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         If you have complaints about how we process your personal information, please contact us using the contact details provided below. Depending on where you live, you may have the right to appeal our decision by contacting us using the contact details set out below, or lodge your complaint with your local data protection authority.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         International Transfers
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Please note that we may transfer, store and process your personal information outside the country you live in.
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         If we transfer your personal information out of the European Economic Area or the United Kingdom, we will rely on recognized transfer mechanisms like the European Commission's Standard Contractual Clauses, or any equivalent contracts issued by the relevant competent authority of the UK, as relevant, unless the data transfer is to a country that has been determined to provide an adequate level of protection.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Changes to This Privacy Policy
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on this website, update the "Last updated" date and provide notice as required by applicable law.
       </Typography>
 
-      <Typography variant="h6" fontWeight="bold" gutterBottom sx={{marginTop: 3}}>
+      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Contact
       </Typography>
-      <Typography paragraph>
+      <Typography sx={{mb: 2}}>
         Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please call or email us at{' '}
         <Link href="mailto:info@miamigooners.com">info@miamigooners.com</Link> or contact us at 2852 Southwest 35th Avenue, Miami, FL, 33133, US.
       </Typography>

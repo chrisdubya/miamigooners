@@ -202,10 +202,12 @@ export default function Cart() {
                         onChange={(e) =>
                           handleQuantityChange(item.variantId, parseInt(e.target.value) || 0)
                         }
-                        inputProps={{
-                          min: 0,
-                          'aria-label': 'Quantity',
-                          style: {textAlign: 'center'},
+                        slotProps={{
+                          htmlInput: {
+                            min: 0,
+                            'aria-label': 'Quantity',
+                            style: {textAlign: 'center'},
+                          },
                         }}
                         sx={{width: 80}}
                         size="small"
@@ -232,7 +234,7 @@ export default function Cart() {
                       component="div"
                       sx={{textAlign: 'right', gridRow: {sm: 1}, gridColumn: {xs: '1 / -1', sm: 3}}}
                     >
-                      <Typography variant="h6" fontWeight="bold">
+                      <Typography variant="h6" sx={{fontWeight: 'bold'}}>
                         {formatPrice(
                           (parseFloat(item.price.amount) * item.quantity).toString(),
                           item.price.currencyCode
@@ -263,7 +265,7 @@ export default function Cart() {
                   <Typography variant="body1">
                     Subtotal ({state.totalQuantity} {state.totalQuantity === 1 ? 'item' : 'items'})
                   </Typography>
-                  <Typography variant="body1" fontWeight="bold">
+                  <Typography variant="body1" sx={{fontWeight: 'bold'}}>
                     {formatPrice(subtotal.toString(), state.items[0]?.price.currencyCode || 'USD')}
                   </Typography>
                 </Box>
@@ -293,7 +295,7 @@ export default function Cart() {
                   </Typography>
                 </Box>
 
-                <Typography variant="body2" color="text.secondary" marginBottom={2}>
+                <Typography variant="body2" color="text.secondary" sx={{mb: 2}}>
                   Shipping and taxes calculated at checkout
                 </Typography>
 
@@ -307,10 +309,10 @@ export default function Cart() {
                     marginBottom: 3,
                   }}
                 >
-                  <Typography variant="h6" fontWeight="bold">
+                  <Typography variant="h6" sx={{fontWeight: 'bold'}}>
                     Total
                   </Typography>
-                  <Typography variant="h6" fontWeight="bold">
+                  <Typography variant="h6" sx={{fontWeight: 'bold'}}>
                     {formatPrice(subtotal.toString(), state.items[0]?.price.currencyCode || 'USD')}
                   </Typography>
                 </Box>

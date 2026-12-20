@@ -88,20 +88,20 @@ const theme = createTheme({
           '&:active': {transform: 'translateY(3px)', boxShadow: 'none'},
           '@media (prefers-reduced-motion: reduce)': {'&:active': {transform: 'none'}},
           '&.Mui-disabled': {color: colors.muted, borderColor: colors.rule, boxShadow: 'none'},
+          '&.MuiButton-contained.MuiButton-colorPrimary': {
+            border: '3px solid ' + colors.highlight,
+            boxShadow: '0 4px ' + colors.base + ', 0 7px ' + colors.ink,
+            '&:hover': {boxShadow: '0 4px ' + colors.base + ', 0 7px ' + colors.ink},
+          },
+          '&.MuiButton-outlined.MuiButton-colorPrimary': {
+            color: colors.cream,
+            border: '2px solid ' + colors.cream,
+            backgroundColor: colors.ink,
+            boxShadow: '0 4px ' + colors.edge + ', 0 7px ' + colors.ink,
+            '&:hover': {backgroundColor: colors.raised, borderColor: colors.cream},
+          },
+          '&.MuiButton-text.MuiButton-colorPrimary': {color: colors.gold},
         },
-        containedPrimary: {
-          border: '3px solid ' + colors.highlight,
-          boxShadow: '0 4px ' + colors.base + ', 0 7px ' + colors.ink,
-          '&:hover': {boxShadow: '0 4px ' + colors.base + ', 0 7px ' + colors.ink},
-        },
-        outlinedPrimary: {
-          color: colors.cream,
-          border: '2px solid ' + colors.cream,
-          backgroundColor: colors.ink,
-          boxShadow: '0 4px ' + colors.edge + ', 0 7px ' + colors.ink,
-          '&:hover': {backgroundColor: colors.raised, borderColor: colors.cream},
-        },
-        textPrimary: {color: colors.gold},
       },
     },
     MuiIconButton: {
