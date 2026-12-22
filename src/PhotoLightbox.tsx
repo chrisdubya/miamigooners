@@ -1,6 +1,6 @@
 'use client'
 import {useState, useEffect, useCallback} from 'react'
-import Image from 'next/image'
+import {PhotoPreview} from './PhotoPreview'
 import {Box, Modal, Typography} from '@mui/material'
 import {jetbrainsMono} from './font'
 import {OpponentTitle} from './OpponentTitle'
@@ -36,33 +36,30 @@ function MetaRow({label, value}: {label: string; value: string}) {
 }
 
 interface PhotoLightboxProps {
-  photo: PhotoItem | null
+  photo: PhotoItem
   photos: PhotoItem[]
-  matches: MatchFolder[]
+  match: MatchFolder
   onClose: () => void
   onNavigate: (photo: PhotoItem) => void
 }
 
-export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: PhotoLightboxProps) => {
+export const PhotoLightbox = ({photo, photos, match, onClose, onNavigate}: PhotoLightboxProps) => {
   const [videoPlaying, setVideoPlaying] = useState(false)
-  const idx = photo ? photos.findIndex((p) => p.id === photo.id) : -1
-  const match = photo ? matches.find((m) => m.id === photo.matchId) : null
+  const idx = photos.findIndex((p) => p.id === photo.id)
 
   const prev = useCallback(() => {
-    if (!photo || photos.length === 0) return
     setVideoPlaying(false)
     onNavigate(photos[(idx - 1 + photos.length) % photos.length])
-  }, [photo, photos, idx, onNavigate])
+  }, [photos, idx, onNavigate])
 
   const next = useCallback(() => {
-    if (!photo || photos.length === 0) return
     setVideoPlaying(false)
     onNavigate(photos[(idx + 1) % photos.length])
-  }, [photo, photos, idx, onNavigate])
+  }, [photos, idx, onNavigate])
 
   useEffect(() => {
-    if (!photo) return
     const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowLeft') prev()
       if (e.key === 'ArrowRight') next()
     }
@@ -70,9 +67,7 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
     return () => {
       window.removeEventListener('keydown', onKey)
     }
-  }, [photo, prev, next])
-
-  if (!photo || !match) return null
+  }, [prev, next])
 
   const isVideo = photo.mimeType?.startsWith('video/')
 
@@ -82,18 +77,16 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
       : 0
   const fmtDur = `${Math.floor(durationSec / 60)}:${String(durationSec % 60).padStart(2, '0')}`
 
-  const downloadUrl =
-    photo.originalUrl ??
-    (isVideo
-      ? `https://drive.google.com/uc?export=download&id=${photo.id}`
-      : `https://storage.googleapis.com/miami-gooners-photos/thumbnails/${photo.id}_w1600.jpg`)
+  const downloadUrl = photo.preferDrive || !photo.originalUrl
+    ? `https://drive.google.com/uc?export=download&id=${photo.id}`
+    : photo.originalUrl
 
   return (
     <Modal open hideBackdrop onClose={onClose}>
       <Box
         role="dialog"
         aria-modal="true"
-        aria-label={match.label}
+        aria-label={`Watch party ${match.label}`}
         onClick={onClose}
         sx={{
           position: 'fixed',
@@ -154,7 +147,11 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
         </Box>
 
         {/* Counter */}
+        <span className="sr-only" role="status" aria-atomic="true">
+          {isVideo ? 'Video' : 'Photo'} {idx + 1} of {photos.length}. {photo.description}
+        </span>
         <Box
+          aria-hidden="true"
           sx={{
             position: 'fixed',
             top: 28,
@@ -263,15 +260,7 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
                   />
                 ) : (
                   <>
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        inset: 0,
-                        backgroundImage: `url(${photo.thumbnailLink})`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                      }}
-                    />
+                    <PhotoPreview key={photo.id} photo={photo} eager />
                     <Box
                       sx={{
                         position: 'absolute',
@@ -310,23 +299,15 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
               <Box
                 sx={{
                   position: 'relative',
+                  display: 'grid',
+                  placeItems: 'center',
                   width: '100%',
                   height: '100%',
                   minHeight: {xs: 250, md: 400},
                   maxHeight: '90vh',
                 }}
               >
-                <Image
-                  src={`https://storage.googleapis.com/miami-gooners-photos/thumbnails/${photo.id}_w1600.jpg`}
-                  alt={photo.description || `Miami Gooners watch party photo – ${match.label}`}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 60vw"
-                  unoptimized
-                  priority
-                  style={{
-                    objectFit: 'contain',
-                  }}
-                />
+                <PhotoPreview key={photo.id} photo={photo} large eager />
               </Box>
             )}
           </Box>
@@ -443,14 +424,23 @@ export const PhotoLightbox = ({photo, photos, matches, onClose, onNavigate}: Pho
             {/* Actions */}
             <Box
               sx={{
-                padding: '16px 24px',
+                padding: '16px',
                 borderTop: '1px solid var(--mg-rule)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
+                flexWrap: 'wrap',
               }}
             >
-              <Box sx={{flex: 1}} />
+              <Box
+                component="a"
+                href={`https://drive.google.com/file/d/${photo.id}/view`}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{mr: 'auto', py: 1, fontSize: 14, color: 'secondary.main', textDecoration: 'underline'}}
+              >
+                Open in Drive<span className="sr-only"> (opens in a new tab)</span>
+              </Box>
               <Box
                 component="a"
                 href={downloadUrl}

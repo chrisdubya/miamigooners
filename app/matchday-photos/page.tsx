@@ -1,8 +1,8 @@
-import {Suspense} from 'react'
 import {cards, pageMetadata, siteUrl} from '../../src/metadata'
-import {getMatchPhotos} from '../../src/utils/googleDrive'
+import {getMatchPhotos, missingCover} from '../../src/utils/googleDrive'
 import {getAllEvents} from '../../src/utils/events'
 import PhotosContent from './PhotosContent'
+import {PhotosHero} from '../../src/PhotosHero'
 import type {MatchFolder} from '../../src/types/photos'
 import {normalizeTeam} from '../../src/utils/normalizeTeam'
 
@@ -14,14 +14,21 @@ export const metadata = pageMetadata({
   image: cards.photos,
 })
 
-export default async function MatchdayPhotos() {
-  const [data, events] = await Promise.all([
+export default async function MatchdayPhotos({searchParams}: {
+  searchParams: Promise<{match?: string}>
+}) {
+  const [data, events, query] = await Promise.all([
     getMatchPhotos(),
     getAllEvents().catch(() => []),
+    searchParams,
   ])
 
-  // Enrich matches with event data (score, competition, result, home/away)
-  const enrichedMatches: MatchFolder[] = data.matches.map((match) => {
+  // Send the picker options and the selected album, not every file in the archive.
+  const matches = data.matches.filter(match => match.files.length)
+  const options = matches.map(({id, label, date, files}) => ({id, label, date, count: files.length}))
+  const selected = matches.find(match => match.id === query.match) ?? matches[0]
+
+  function withResult(match: MatchFolder): MatchFolder {
     const event = events.find((e) => {
       const opp =
         e.AwayTeam === 'Arsenal' ? e.HomeTeam : e.AwayTeam
@@ -65,7 +72,7 @@ export default async function MatchdayPhotos() {
       score,
       isHome,
     }
-  })
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -94,9 +101,12 @@ export default async function MatchdayPhotos() {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
       />
-      <Suspense>
-        <PhotosContent data={{...data, matches: enrichedMatches}} />
-      </Suspense>
+      <PhotosHero stats={data.stats} />
+      <PhotosContent
+        matches={options}
+        activeMatch={selected && withResult(selected)}
+        preferDrive={selected ? await missingCover(selected.files[0].id) : false}
+      />
     </>
   )
 }

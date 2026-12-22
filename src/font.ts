@@ -15,6 +15,7 @@ export const displayFont = Jersey_10({
 
 export const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  preload: false,
   display: 'swap',
   variable: '--mg-mono',
 })

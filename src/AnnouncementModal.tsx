@@ -42,7 +42,7 @@ export const AnnouncementModal = () => {
 
   return (
     <>
-      <Confetti active={open} />
+      {open && <Confetti active />}
       <Dialog
         open={open}
         onClose={handleClose}

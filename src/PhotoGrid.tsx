@@ -46,7 +46,7 @@ export function PhotoGrid({photos, match, onOpen}: PhotoGridProps) {
       )}
       <div className={styles.grid}>
         {photos.map((photo, i) => (
-          <PhotoCard key={photo.id} photo={photo} onOpen={() => onOpen(photo)} priority={i < 6} />
+          <PhotoCard key={photo.id} photo={photo} onOpen={() => onOpen(photo)} position={i + 1} />
         ))}
       </div>
     </section>

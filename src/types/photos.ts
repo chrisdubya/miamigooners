@@ -1,8 +1,3 @@
-export interface DriveOwner {
-  displayName: string
-  photoLink?: string
-}
-
 export interface DriveFile {
   id: string
   name: string
@@ -11,12 +6,9 @@ export interface DriveFile {
   createdTime: string
   thumbnailLink: string | null
   originalUrl: string | null
-  webViewLink: string
-  webContentLink: string | null
   size: string
   imageMediaMetadata?: {width: number; height: number}
   videoMediaMetadata?: {width: number; height: number; durationMillis: string}
-  owners: DriveOwner[]
 }
 
 export interface MatchFolder {
@@ -45,11 +37,10 @@ export interface PhotosData {
   sharedFolderLink: string
 }
 
+export type AlbumOption = Pick<MatchFolder, 'id' | 'label' | 'date'> & {count: number}
+
 export interface PhotoItem extends DriveFile {
-  matchId: string
+  preferDrive: boolean
   matchLabel: string
-  matchDate: string
-  teamColor: string
-  competition: string
   aspect: number
 }

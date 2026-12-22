@@ -153,6 +153,20 @@
   display: none;
 }
 
+.motion {
+  position: absolute;
+  right: 14px;
+  bottom: max(14px, 100% - var(--available-height) + 14px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--mg-cream);
+  background: var(--mg-ink);
+  border: 2px solid currentColor;
+}
+.motion:hover { color: var(--mg-gold); }
+
 .scene:focus-visible ~ .keys {
   display: block;
   position: absolute;
@@ -160,7 +174,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: 95%;
+  max-width: calc(100% - 128px);
   padding: 6px 12px;
   font: 700 0.8rem/1.5 var(--mg-mono);
   text-align: center;
@@ -471,6 +485,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .motion, .pauseHint { display: none; }
   .chant { display: none; }
   .plaza[data-rally='cheer'] .cheer img { animation: none; transform: translateX(-37.5%); }
   .shout::before { display: none; }

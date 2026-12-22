@@ -6,6 +6,7 @@ import {bodyFont, displayFont, jetbrainsMono} from '../src/font'
 import '../styles/globals.css'
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import {Navbar} from '../src/Navbar'
+import {Footer} from '../src/Footer'
 import {AnnouncementBanner} from '../src/AnnouncementBanner'
 import {AnnouncementModal} from '../src/AnnouncementModal'
 import {CookieConsentBanner} from '../src/CookieConsentBanner'
@@ -78,7 +79,8 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           }}
         />
       </head>
-      <body>
+      {/* The consent script reserves the banner's space before first paint. */}
+      <body suppressHydrationWarning>
         {/*
           Google Consent Mode v2. Until analytics_storage is granted, GA4 sets no
           cookies and sends only cookieless pings. Returning visitors who already
@@ -96,11 +98,14 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               var mgConsent = 'denied';
+              var savedConsent;
               try {
-                if (localStorage.getItem('miami-gooners-cookie-consent-v1') === 'granted') {
-                  mgConsent = 'granted';
-                }
+                savedConsent = localStorage.getItem('miami-gooners-cookie-consent-v1');
+                if (savedConsent === 'granted') mgConsent = 'granted';
               } catch (e) {}
+              if (savedConsent !== 'denied' && savedConsent !== 'granted' && !navigator.globalPrivacyControl) {
+                document.body.dataset.cookiePending = '';
+              }
               gtag('consent', 'default', {
                 analytics_storage: mgConsent,
                 ad_storage: 'denied',
@@ -120,12 +125,14 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <ThemeRegistry>
           <NavigationLoader />
           <Providers>
+            <a className="skip-link" href="#main">Skip to main content</a>
             <AnnouncementBanner />
             <Navbar />
-            {children}
-            <AnnouncementModal />
             <CookieConsentBanner />
-            <SpeedInsights />
+            <main id="main" tabIndex={-1}>{children}</main>
+            <Footer />
+            <AnnouncementModal />
+            {process.env.VERCEL && <SpeedInsights />}
           </Providers>
         </ThemeRegistry>
       </body>

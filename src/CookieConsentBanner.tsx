@@ -16,27 +16,25 @@ export const CookieConsentBanner = () => {
   const [visible, setVisible] = useState(false)
   const [privacyPolicyOpen, setPrivacyPolicyOpen] = useState(false)
   const bannerRef = useRef<HTMLDivElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
 
   // The banner is fixed to the bottom, so without this it sits on top of the
   // footer's policy links and swallows clicks on them until a choice is made.
   useEffect(() => {
-    if (!visible) {
-      document.body.style.removeProperty('padding-bottom')
-      return
-    }
+    const banner = bannerRef.current
+    if (!visible || !banner) return
+    const root = document.documentElement
     const apply = () => {
-      const height = bannerRef.current?.offsetHeight
-      if (height) {
-        document.body.style.paddingBottom = `${height}px`
-        document.body.style.setProperty('--cookie-banner-height', `${height}px`)
-      }
+      root.style.setProperty('--cookie-banner-height', `${banner.offsetHeight}px`)
     }
     apply()
-    window.addEventListener('resize', apply)
+    delete document.body.dataset.cookiePending
+    if (opener.current) banner.focus()
+    const observer = new ResizeObserver(apply)
+    observer.observe(banner)
     return () => {
-      window.removeEventListener('resize', apply)
-      document.body.style.removeProperty('padding-bottom')
-      document.body.style.removeProperty('--cookie-banner-height')
+      observer.disconnect()
+      root.style.removeProperty('--cookie-banner-height')
     }
   }, [visible])
 
@@ -54,7 +52,11 @@ export const CookieConsentBanner = () => {
 
   // Lets the footer's "Cookie Preferences" link reopen the banner after a choice.
   useEffect(() => {
-    const handler = () => setVisible(true)
+    const handler = () => {
+      opener.current = document.activeElement as HTMLElement
+      if (bannerRef.current) bannerRef.current.focus()
+      else setVisible(true)
+    }
     window.addEventListener(CONSENT_OPEN_EVENT, handler)
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, handler)
   }, [])
@@ -63,6 +65,8 @@ export const CookieConsentBanner = () => {
     writeConsent(value)
     updateGtagConsent(value)
     setVisible(false)
+    opener.current?.focus()
+    opener.current = null
   }
 
   if (!visible) return null
@@ -71,11 +75,15 @@ export const CookieConsentBanner = () => {
     <>
       <Box
         ref={bannerRef}
+        tabIndex={-1}
         role="region"
         aria-label="Cookie consent"
         sx={{
           position: 'fixed',
           bottom: 0,
+          maxHeight: '50dvh',
+          overflowY: 'auto',
+          '&:focus-visible': {outlineOffset: -4},
           left: 0,
           right: 0,
           zIndex: 1200,
@@ -87,7 +95,7 @@ export const CookieConsentBanner = () => {
           display: 'flex',
           flexDirection: {xs: 'column', md: 'row'},
           alignItems: {xs: 'stretch', md: 'center'},
-          justifyContent: 'center',
+          justifyContent: {xs: 'flex-start', md: 'center'},
           gap: {xs: 1.5, md: 3},
           fontFamily: bodyFont.style.fontFamily,
           animation: 'fadeSlideUp 0.3s ease-out',

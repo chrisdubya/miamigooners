@@ -63,6 +63,7 @@ function MatchdayScene({actions, paused, togglePause}: {
 
   function handleSceneKey(event: KeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return
+    if (event.key === ' ' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (event.key !== 'Enter' && event.key !== ' ') {
       if (ready) onKeyDown(event)
       return
@@ -123,7 +124,11 @@ function MatchdayScene({actions, paused, togglePause}: {
           draggable={false}
           src="/images/hero/giralda.webp"
           alt="Pixel art of Arsenal supporters walking down Giralda Plaza to The Bar in Coral Gables"
-          fill priority unoptimized
+          fill
+          quality={65}
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
         />
         <canvas ref={canvas} hidden={!ready || !rotated} aria-hidden="true" />
         <div className={styles.lights} />
@@ -176,7 +181,7 @@ function MatchdayScene({actions, paused, togglePause}: {
       </div>
       <span className={styles.keys} id="plaza-keys">
         {ready && 'Arrow keys to rotate · Home to reset · '}
-        Enter to chant · Space to {paused ? 'play' : 'pause'}
+        Enter to chant<span className={styles.pauseHint}> · Space to {paused ? 'play' : 'pause'}</span>
       </span>
       <span className="sr-only" role="status">
         {rally && `The supporters cheer together. ${chants[rally.id % chants.length]}`}
@@ -198,7 +203,9 @@ export const Hero = () => {
   }, [])
 
   const scrollToMatches = () => {
-    document.getElementById('matches')?.scrollIntoView({
+    const matches = document.getElementById('matches')
+    matches?.focus({preventScroll: true})
+    matches?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     })
   }
@@ -214,7 +221,7 @@ export const Hero = () => {
             width={77}
             height={30}
             alt="Miami Gooners"
-            priority
+            preload
             unoptimized
           />
         </h1>
@@ -229,6 +236,15 @@ export const Hero = () => {
       </div>
 
       <MatchdayScene actions={actions} paused={paused || !inView} togglePause={() => setPaused(value => !value)} />
+      <button
+        className={styles.motion}
+        aria-label={paused ? 'Play animation' : 'Pause animation'}
+        onClick={() => setPaused(value => !value)}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d={paused ? 'M4 2v14l12-7z' : 'M3 2h4v14H3zM11 2h4v14h-4z'} />
+        </svg>
+      </button>
     </section>
   )
 }

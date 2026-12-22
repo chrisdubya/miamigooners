@@ -15,7 +15,7 @@ export const PrivacyPolicy = () => {
         Please read this Privacy Policy carefully. By using and accessing any of the Services, you acknowledge that you have read this Privacy Policy and understand the collection, use, and disclosure of your information as described in this Privacy Policy.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Personal Information We Collect or Process
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -32,7 +32,7 @@ export const PrivacyPolicy = () => {
         <li>Usage information including information regarding your interaction with the Services, including how and when you interact with or navigate the Services.</li>
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Personal Information Sources
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -45,7 +45,7 @@ export const PrivacyPolicy = () => {
         <li>From our partners or other third parties.</li>
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         How We Use Your Personal Information
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -58,7 +58,7 @@ export const PrivacyPolicy = () => {
         <li><strong>Legal Reasons.</strong> We use your personal information to comply with applicable law or respond to valid legal process, including requests from law enforcement or government agencies, to investigate or participate in civil discovery, potential or actual litigation, or other adversarial legal proceedings, and to enforce or investigate potential violations of our terms or policies.</li>
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         How We Disclose Personal Information
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -70,7 +70,7 @@ export const PrivacyPolicy = () => {
         <li>In connection with a business transaction such as a merger or bankruptcy, to comply with any applicable legal obligations (including to respond to subpoenas, search warrants and similar requests), to enforce any applicable policies, and to protect or defend the Services, our rights, and the rights of our users or others.</li>
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Relationship with Shopify
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -80,7 +80,7 @@ export const PrivacyPolicy = () => {
         </Link>.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Cookies and Similar Technologies
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -100,7 +100,7 @@ export const PrivacyPolicy = () => {
         You can change your choice at any time using the <strong>Cookie Preferences</strong> link at the bottom of any page, or by clearing the site data in your browser settings.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Matchday Photos
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -111,21 +111,21 @@ export const PrivacyPolicy = () => {
         <Link href="mailto:info@miamigooners.com">info@miamigooners.com</Link> and we will remove it.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Third Party Websites and Links
       </Typography>
       <Typography sx={{mb: 2}}>
         The Services may provide links to websites or other online platforms operated by third parties. If you follow links to sites not affiliated or controlled by us, you should review their privacy and security policies and other terms and conditions. We do not guarantee and are not responsible for the privacy or security of such sites, including the accuracy, completeness, or reliability of information found on these sites. Information you provide on public or semi-public venues, including information you share on third-party social networking platforms may also be viewable by other users of the Services and/or users of those third-party platforms without limitation as to its use by us or by a third party. Our inclusion of such links does not, by itself, imply any endorsement of the content on such platforms or of their owners or operators, except as disclosed on the Services.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Children's Data
       </Typography>
       <Typography sx={{mb: 2}}>
         The Services are not intended to be used by children, and we do not knowingly collect any personal information about children under the age of majority in your jurisdiction. If you are the parent or guardian of a child who has provided us with their personal information, you may contact us using the contact details set out below to request that it be deleted. As of the Effective Date of this Privacy Policy, we do not have actual knowledge that we "share" or "sell" (as those terms are defined in applicable law) personal information of individuals under 16 years of age.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Security and Retention of Your Information
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -135,7 +135,7 @@ export const PrivacyPolicy = () => {
         How long we retain your personal information depends on different factors, such as whether we need the information to provide you with Services, comply with legal obligations, resolve disputes or enforce other applicable contracts and policies.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Your Rights and Choices
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -163,14 +163,14 @@ export const PrivacyPolicy = () => {
         We will not discriminate against you for exercising any of these rights. We may need to verify your identity before we can process your requests, as permitted or required under applicable law. In accordance with applicable laws, you may designate an authorized agent to make requests on your behalf to exercise your rights. Before accepting such a request from an agent, we will require that the agent provide proof you have authorized them to act on your behalf, and we may need you to verify your identity directly with us. We will respond to your request in a timely manner as required under applicable law.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Complaints
       </Typography>
       <Typography sx={{mb: 2}}>
         If you have complaints about how we process your personal information, please contact us using the contact details provided below. Depending on where you live, you may have the right to appeal our decision by contacting us using the contact details set out below, or lodge your complaint with your local data protection authority.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         International Transfers
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -180,14 +180,14 @@ export const PrivacyPolicy = () => {
         If we transfer your personal information out of the European Economic Area or the United Kingdom, we will rely on recognized transfer mechanisms like the European Commission's Standard Contractual Clauses, or any equivalent contracts issued by the relevant competent authority of the UK, as relevant, unless the data transfer is to a country that has been determined to provide an adequate level of protection.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Changes to This Privacy Policy
       </Typography>
       <Typography sx={{mb: 2}}>
         We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on this website, update the "Last updated" date and provide notice as required by applicable law.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Contact
       </Typography>
       <Typography sx={{mb: 2}}>

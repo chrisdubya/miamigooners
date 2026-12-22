@@ -11,17 +11,24 @@
   inset: 0 0 0 auto;
   width: min(94%, 1160px);
   /* Use just the waterfront to the left of the old storefront. */
-  background: url('/images/hero/biscayne.webp') left 58% / 146% auto no-repeat;
+  overflow: hidden;
   mask-image: linear-gradient(to right, transparent 8%, #0004 31%, black 62%);
 }
 /* Keep the foreground pavement under the fans even when the skyline is cropped. */
-.sky::after {
-  content: '';
+.sky img {
+  position: absolute;
+  width: 146%;
+  max-width: none;
+  height: auto;
+}
+.sky > img { top: 58%; transform: translateY(-58%); }
+.pavement {
   position: absolute;
   inset: auto 0 0;
   height: clamp(42px, 5.25vw, 80px);
-  background: url('/images/hero/biscayne.webp') left bottom / 146% 490% no-repeat;
+  overflow: hidden;
 }
+.pavement img { bottom: 0; height: 490%; object-fit: cover; object-position: bottom; }
 .inner {
   display: flex;
   justify-content: space-between;
@@ -63,10 +70,10 @@
   .content p:last-child { font-size: 0.9375rem; line-height: 1.4; }
   .sky {
     width: 100%;
-    background-size: max(146vw, 560px) auto;
-    background-position: left 63%;
     mask-image: linear-gradient(to right, transparent, #0003 35%, black 80%);
   }
+  .sky img { width: max(146vw, 560px); }
+  .sky > img { top: 63%; transform: translateY(-63%); }
   .crowd { right: 0; }
   .crowd .fan:last-child { display: none; }
 }
@@ -75,6 +82,6 @@
   .content p:first-child { font-size: 0.75rem; }
   .crowd .fan:first-child { display: none; }
   .crowd .fan:nth-child(2) { width: clamp(80px, 26vw, 124px); }
-  .sky { background-position: 8% 52%; }
-  .sky::after { background-size: max(146vw, 560px) 490%; background-position-x: 8%; }
+  .sky img { left: 8%; transform: translateX(-8%); }
+  .sky > img { top: 52%; transform: translate(-8%, -52%); }
 }

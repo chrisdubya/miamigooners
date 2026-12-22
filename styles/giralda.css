@@ -3,12 +3,36 @@ html {
   --nav-height: 64px;
   --header-height: calc(var(--nav-height) + var(--announcement-banner-height, 0px));
   scroll-padding-top: var(--header-height);
+  scroll-padding-bottom: calc(var(--cookie-banner-height, 0px) + 8px);
 }
 @media (max-width: 899px) {
   html { --nav-height: 56px; }
 }
 
+/* Before hydration, approximate the banner's wrapped height. ResizeObserver
+   supplies the measured value once the controls are mounted. */
+body[data-cookie-pending] { --cookie-banner-height: min(50dvh, 86px); }
+@media (max-width: 899px) {
+  body[data-cookie-pending] { --cookie-banner-height: min(50dvh, 130px); }
+}
+@media (max-width: 540px) {
+  body[data-cookie-pending] { --cookie-banner-height: min(50dvh, 149px); }
+}
 body { padding-bottom: var(--cookie-banner-height, 0px); }
+.skip-link {
+  position: fixed;
+  z-index: 1250;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-150%);
+  padding: 10px 16px;
+  background: var(--mg-ink);
+  color: var(--mg-cream);
+  font-weight: 700;
+}
+.skip-link:focus { transform: none; }
+main:focus-visible, main section[tabindex="-1"]:focus-visible { outline-offset: -4px; }
+main :is(a, button, input, select) { scroll-margin-block: 8px; }
 body :focus-visible, body .Mui-focusVisible {
   outline: 3px solid var(--mg-gold);
   outline-offset: 3px;

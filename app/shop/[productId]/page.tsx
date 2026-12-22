@@ -1,10 +1,18 @@
 import {notFound} from 'next/navigation'
-import {getProductByHandle} from '../../../src/utils/shopify'
+import {cache} from 'react'
+import {getProductByHandle, getProducts} from '../../../src/utils/shopify'
 import type {Metadata} from 'next'
 import {cards, pageMetadata} from '../../../src/metadata'
 import ProductDetailClient from './ProductDetailClient'
 
 export const revalidate = 300
+
+const getProduct = cache(getProductByHandle)
+
+export async function generateStaticParams() {
+  const products = await getProducts()
+  return products.map(({handle}) => ({productId: handle}))
+}
 
 type Props = {
   params: Promise<{productId: string}>
@@ -12,7 +20,7 @@ type Props = {
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {productId} = await params
-  const product = await getProductByHandle(productId)
+  const product = await getProduct(productId)
 
   if (!product) {
     return {title: 'Product Not Found - Miami Gooners Shop'}
@@ -34,7 +42,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
 export default async function ProductDetailPage({params}: Props) {
   const {productId} = await params
-  const product = await getProductByHandle(productId)
+  const product = await getProduct(productId)
 
   if (!product) {
     notFound()

@@ -43,8 +43,9 @@
   font-size: 16px;
 }
 .filter button { flex: 0 0 44px; }
-.filter button:disabled { opacity: 0.5; }
-.filter button:enabled:hover { color: var(--mg-gold); border-color: currentColor; }
+.filter button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.filter button[aria-disabled="false"]:hover { color: var(--mg-gold); border-color: currentColor; }
+.filter ~ .gallery .print { scroll-margin-top: 96px; }
 .gallery { padding-block: clamp(32px, 4vw, 56px) 80px; }
 .heading, .score { display: flex; align-items: center; gap: 12px; }
 .heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 28px; }
@@ -66,7 +67,7 @@
   text-align: left;
 }
 .print:hover { background: var(--mg-gold); }
-.image { display: block; position: relative; background: var(--mg-panel); }
+.image { display: grid; place-items: center; position: relative; background: var(--mg-panel); color: var(--mg-cream); }
 .caption, .video {
   font: 700 0.75rem/1.4 var(--mg-mono);
   text-transform: uppercase;
@@ -90,6 +91,10 @@
   left: 16px;
 }
 @media (max-width: 899px) { .grid { columns: 2; } }
+@media (max-height: 480px) {
+  .filter { position: static; }
+  .filter ~ .gallery .print { scroll-margin-top: 8px; }
+}
 @media (max-width: 599px) {
   .filter label { position: absolute; clip-path: inset(50%); }
   .filter > div { padding-block: 10px; }

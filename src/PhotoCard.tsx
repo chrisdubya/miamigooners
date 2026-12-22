@@ -1,5 +1,5 @@
 'use client'
-import Image from 'next/image'
+import {PhotoPreview} from './PhotoPreview'
 import type {PhotoItem} from './types/photos'
 import styles from './Photos.module.css'
 
@@ -22,10 +22,10 @@ function fmtDuration(seconds: number): string {
 interface PhotoCardProps {
   photo: PhotoItem
   onOpen: () => void
-  priority?: boolean
+  position: number
 }
 
-export const PhotoCard = ({photo, onOpen, priority = false}: PhotoCardProps) => {
+export const PhotoCard = ({photo, onOpen, position}: PhotoCardProps) => {
   const isVideo = photo.mimeType?.startsWith('video/')
   const durationSec =
     isVideo && photo.videoMediaMetadata
@@ -33,16 +33,10 @@ export const PhotoCard = ({photo, onOpen, priority = false}: PhotoCardProps) => 
       : 0
 
   return (
-    <button className={styles.print} onClick={onOpen}>
+    <button className={styles.print} onClick={onOpen} aria-haspopup="dialog">
+      <span className="sr-only">Open {isVideo ? 'video' : 'photo'} {position}. </span>
       <span className={styles.image} style={{aspectRatio: photo.aspect || 1.5}}>
-        <Image
-          src={photo.thumbnailLink || '/images/hero/giralda.webp'}
-          alt={photo.description || `Miami Gooners watch party – ${photo.matchLabel}`}
-          fill
-          unoptimized
-          priority={priority}
-          style={{objectFit: 'cover'}}
-        />
+        <PhotoPreview photo={photo} eager={position === 1} />
       </span>
       {isVideo && (
         <span className={styles.video}>▶ Video {durationSec > 0 && fmtDuration(durationSec)}</span>
