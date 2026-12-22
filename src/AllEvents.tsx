@@ -2,7 +2,6 @@
 import {useState, useMemo} from 'react'
 import {Accordion, AccordionSummary, AccordionDetails, Button} from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import {DateTime} from 'luxon'
 import {Event} from './Event'
 import {EventType} from '../types'
 import {normalizeTeam} from './utils/normalizeTeam'
@@ -35,29 +34,22 @@ export const AllEvents = ({
 }) => {
   const [filter, setFilter] = useState<FilterType>('All')
 
-  const parseDate = (dateUtc: string) =>
-    DateTime.fromFormat(dateUtc, "yyyy-MM-dd HH:mm:ss'Z'", {
-      zone: 'utc',
-    }).setZone('America/New_York')
-
   const {upcomingEvents, pastEvents} = useMemo(() => {
-    const now = DateTime.now().setZone('America/New_York')
+    // The server supplies fixtures in kickoff order. Compare UTC timestamps
+    // once and leave Miami time formatting to the visible rows.
+    const cutoff = Date.now() - MATCH_WINDOW_HOURS * 3600000
     const upcoming: EventType[] = []
     const past: EventType[] = []
 
     events.forEach((event) => {
-      const eventDate = parseDate(event.DateUtc)
-      if (eventDate.plus({hours: MATCH_WINDOW_HOURS}) > now) {
+      if (Date.parse(event.DateUtc.replace(' ', 'T')) > cutoff) {
         upcoming.push(event)
       } else {
         past.push(event)
       }
     })
 
-    upcoming.sort((a, b) => parseDate(a.DateUtc).toMillis() - parseDate(b.DateUtc).toMillis())
-    past.sort((a, b) => parseDate(b.DateUtc).toMillis() - parseDate(a.DateUtc).toMillis())
-
-    return {upcomingEvents: upcoming, pastEvents: past}
+    return {upcomingEvents: upcoming, pastEvents: past.reverse()}
   }, [events])
 
   const filterEvents = (list: EventType[]) => {
@@ -71,7 +63,7 @@ export const AllEvents = ({
   const filteredPast = filterEvents(pastEvents)
 
   return (
-    <section className={`mg-wrap ${styles.matches}`} id="matches" aria-labelledby="matches-heading">
+    <section className={`mg-wrap ${styles.matches}`} id="matches" tabIndex={-1} aria-labelledby="matches-heading">
       <div className={styles.heading}>
         <h2 className="mg-heading" id="matches-heading">
           Matches
@@ -102,6 +94,9 @@ export const AllEvents = ({
           </option>
         ))}
       </select>
+      <p className="sr-only" role="status">
+        {filteredUpcoming.length} upcoming matches, {filteredPast.length} past matches
+      </p>
       <MatchList key={`upcoming-${filter}`} events={filteredUpcoming} />
       {filteredPast.length > 0 && (
         <MatchList key={`past-${filter}`} events={filteredPast} photoMatchMap={photoMatchMap} past />

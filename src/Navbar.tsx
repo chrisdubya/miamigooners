@@ -1,5 +1,5 @@
 'use client'
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {Badge, Drawer, IconButton} from '@mui/material'
 import {Close, Menu} from '@mui/icons-material'
 import Link from 'next/link'
@@ -18,11 +18,17 @@ export function Navbar() {
   const pathname = usePathname()
   const {state} = useCart()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const drawerTarget = useRef<string | null>(null)
   const links = navLinks.map(({href, label, path}) => (
     <Link
       key={href}
       href={href}
-      onClick={() => setDrawerOpen(false)}
+      prefetch={path === '/matchday-photos' ? false : undefined}
+      onClick={() => {
+        if (!drawerOpen) return
+        drawerTarget.current = href === '/#matches' ? 'matches' : 'main'
+        setDrawerOpen(false)
+      }}
       aria-current={pathname === path || pathname.startsWith(path + '/') ? 'page' : undefined}
     >
       {label}
@@ -70,7 +76,16 @@ export function Navbar() {
         anchor="right"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
-        slotProps={{paper: {className: styles.drawer}}}
+        slotProps={{
+          paper: {className: styles.drawer, 'aria-label': 'Main menu'},
+          transition: {
+            onExited: () => {
+              const target = drawerTarget.current
+              if (target) document.getElementById(target)?.focus({preventScroll: true})
+              drawerTarget.current = null
+            },
+          },
+        }}
       >
         <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{alignSelf: 'end'}}>
           <Close />

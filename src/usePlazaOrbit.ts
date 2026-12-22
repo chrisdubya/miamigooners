@@ -30,9 +30,14 @@ export function usePlazaOrbit(paused: boolean) {
     let cancelled = false
     async function setup() {
       try {
-        const {createPlaza} = await import('./giraldaMesh')
+        // A srcset image reports density-adjusted natural dimensions. Decode
+        // the same cached URL without srcset so WebGL allocates the full texture.
+        const texture = new Image()
+        texture.src = photo.currentSrc
+        const [{createPlaza}] = await Promise.all([import('./giraldaMesh'), texture.decode()])
+        await new Promise(requestAnimationFrame)
         if (cancelled) return
-        renderer.current = createPlaza(surface, photo)
+        renderer.current = createPlaza(surface, texture)
         setReady(!!renderer.current)
       } catch {
         // Keep the original animated illustration on devices without WebGL.
@@ -45,7 +50,7 @@ export function usePlazaOrbit(paused: boolean) {
       setView(home)
     }
     if (photo.complete && photo.naturalWidth) setup()
-    else photo.addEventListener('load', setup)
+    else photo.addEventListener('load', setup, {once: true})
     surface.addEventListener('webglcontextlost', onLoss)
     return () => {
       cancelled = true
@@ -60,7 +65,7 @@ export function usePlazaOrbit(paused: boolean) {
 
   useLayoutEffect(() => {
     current.current = view
-    if (ready) renderer.current?.draw(camera)
+    if (ready && view !== home) renderer.current?.draw(camera)
   }, [ready, camera, view])
 
   useEffect(() => {

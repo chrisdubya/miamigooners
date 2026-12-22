@@ -1,7 +1,6 @@
 'use client'
 import {Box, Typography, Button, Container} from '@mui/material'
 import Link from 'next/link'
-import {Footer} from '../../../src/Footer'
 import styles from '../Shop.module.css'
 import {ProductImageGallery} from '../../../src/ProductImageGallery'
 import {CartButton} from '../../../src/CartButton'
@@ -9,7 +8,7 @@ import Grid from '@mui/material/Grid'
 import {ArrowBack, ShoppingCart, LocalShipping} from '@mui/icons-material'
 import {ShopifyProduct, formatPrice} from '../../../src/utils/shopify'
 import {FREE_SHIPPING_MESSAGE} from '../../../src/constants/shipping'
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {useCart} from '../../../src/context/CartContext'
 
 export default function ProductDetailClient({product}: {product: ShopifyProduct}) {
@@ -20,17 +19,17 @@ export default function ProductDetailClient({product}: {product: ShopifyProduct}
     return availableVariant || product.variants.edges[0]?.node
   }
 
-  const [selectedVariant, setSelectedVariant] = useState(getFirstAvailableVariant())
-  const [isLoading, setIsLoading] = useState(false)
-  const [isAdded, setIsAdded] = useState(false)
+  const [selectedVariant, setSelectedVariant] = useState(getFirstAvailableVariant)
+  const [added, setAdded] = useState('')
+
+  useEffect(() => {
+    if (!added) return
+    const timer = setTimeout(() => setAdded(''), 2000)
+    return () => clearTimeout(timer)
+  }, [added])
 
   const handleAddToCart = () => {
-    if (!selectedVariant) {
-      alert('Please select a variant')
-      return
-    }
-
-    setIsLoading(true)
+    if (!selectedVariant?.availableForSale || added) return
 
     const productImage = product.images.edges[0]?.node
 
@@ -50,12 +49,7 @@ export default function ProductDetailClient({product}: {product: ShopifyProduct}
     }
 
     addItem(cartItem)
-    setIsLoading(false)
-    setIsAdded(true)
-
-    setTimeout(() => {
-      setIsAdded(false)
-    }, 2000)
+    setAdded(`${product.title}, ${selectedVariant.title} added to cart.`)
   }
 
   const productImages = product.images.edges.map((edge) => edge.node)
@@ -162,21 +156,21 @@ export default function ProductDetailClient({product}: {product: ShopifyProduct}
 
               <Button
                 variant="contained"
-                color={isAdded ? 'success' : 'primary'}
+                color={added ? 'success' : 'primary'}
                 size="large"
                 startIcon={<ShoppingCart />}
                 onClick={handleAddToCart}
-                disabled={!selectedVariant?.availableForSale || isLoading || isAdded}
+                disabled={!selectedVariant?.availableForSale}
+                aria-disabled={!!added || !selectedVariant?.availableForSale}
                 sx={{mt: 2, minWidth: 220}}
               >
-                {isLoading ? 'Adding to Cart...' : isAdded ? 'Added!' : 'Add to Cart'}
+                {added ? 'Added!' : 'Add to Cart'}
               </Button>
             </Box>
           </Grid>
         </Grid>
       </Container>
-
-      <Footer />
+      <span className="sr-only" role="status">{added}</span>
     </>
   )
 }

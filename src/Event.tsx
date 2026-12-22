@@ -64,14 +64,16 @@ export function Event({index, event, past, photoMatchId}: EventProps) {
       </div>
       <div className={styles.action}>
         {past && photoMatchId ? (
-          <Link href={`/matchday-photos?match=${photoMatchId}`}>View photos ↗</Link>
+          <Link href={`/matchday-photos?match=${photoMatchId}`} prefetch={false}>
+            View photos<span className="sr-only"> vs {opponent}, {kickoff.toFormat('MMM d, yyyy')}</span> <span aria-hidden="true">↗</span>
+          </Link>
         ) : !past && event.rsvpLink ? (
           <Button
             variant="contained"
             href={event.rsvpLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="RSVP for this match (opens in new tab)"
+            aria-label={`RSVP for Arsenal vs ${opponent}, ${kickoff.toFormat('MMM d, yyyy')} (opens in new tab)`}
           >
             RSVP
           </Button>

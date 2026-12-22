@@ -21,6 +21,7 @@ function LocationMap({location}: {location: WatchLocation}) {
         />
       ) : (
         <>
+          <Image src="/images/hero/giralda.webp" fill quality={65} sizes="100vw" alt="" className={styles.preview} />
           <Button variant="outlined" startIcon={<Map />} onClick={() => setLoaded(true)}>
             Show map
           </Button>
@@ -33,7 +34,7 @@ function LocationMap({location}: {location: WatchLocation}) {
 
 export function Locations() {
   return (
-    <section id="locations" className={styles.venue} aria-labelledby="locations-heading">
+    <section id="locations" tabIndex={-1} className={styles.venue} aria-labelledby="locations-heading">
       <div className="mg-scarf" />
       {LOCATIONS.map((location, index) => (
         <div className={`mg-wrap ${styles.split}`} key={location.id}>

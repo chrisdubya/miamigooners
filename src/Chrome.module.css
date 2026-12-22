@@ -73,6 +73,8 @@
 }
 .columns h2 { margin-bottom: 12px; }
 .columns p { max-width: 360px; margin-top: 8px; text-wrap: pretty; }
+.columns p a { text-decoration: underline; text-underline-offset: 3px; }
+.email { display: inline-flex; align-items: center; min-height: 44px; }
 .columns nav > a { display: block; padding: 4px 0; }
 .bottom, .bottom div {
   display: flex;

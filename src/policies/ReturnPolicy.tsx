@@ -29,14 +29,14 @@ export const ReturnPolicy = () => {
         <Link href="mailto:info@miamigooners.com">info@miamigooners.com</Link>.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Damages and issues
       </Typography>
       <Typography sx={{mb: 2}}>
         Please inspect your order upon reception and contact us immediately if the item is defective, damaged or if you receive the wrong item, so that we can evaluate the issue and make it right.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Exceptions / non-returnable items
       </Typography>
       <Typography sx={{mb: 2}}>
@@ -46,21 +46,21 @@ export const ReturnPolicy = () => {
         Unfortunately, we cannot accept returns on sale items or gift cards.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Exchanges
       </Typography>
       <Typography sx={{mb: 2}}>
         The fastest way to ensure you get what you want is to return the item you have, and once the return is accepted, make a separate purchase for the new item.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         European Union 14 day cooling off period
       </Typography>
       <Typography sx={{mb: 2}}>
         This applies only to the items we offer for international delivery, which are marked "international shipping available" on their product page. We do not ship other items into the European Union. Where merchandise is being shipped into the European Union, you have the right to cancel or return your order within 14 days, for any reason and without a justification. As above, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging. You'll also need the receipt or proof of purchase.
       </Typography>
 
-      <Typography variant="h6" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
+      <Typography variant="h6" component="h3" gutterBottom sx={{fontWeight: 'bold', marginTop: 3}}>
         Refunds
       </Typography>
       <Typography sx={{mb: 2}}>

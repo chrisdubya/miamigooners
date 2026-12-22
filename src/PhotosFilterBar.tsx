@@ -1,6 +1,6 @@
 'use client'
 import {ChevronLeft, ChevronRight, ExpandMore} from '@mui/icons-material'
-import type {MatchFolder} from './types/photos'
+import type {AlbumOption} from './types/photos'
 import styles from './Photos.module.css'
 
 const albumDate = new Intl.DateTimeFormat('en-US', {
@@ -13,7 +13,7 @@ function formatDate(date: string) {
 }
 
 interface PhotosFilterBarProps {
-  matches: MatchFolder[]
+  matches: AlbumOption[]
   activeFilter: string
   onFilterChange: (id: string) => void
 }
@@ -30,8 +30,8 @@ export function PhotosFilterBar({matches, activeFilter, onFilterChange}: PhotosF
         </label>
         <button
           aria-label="Newer match"
-          disabled={index <= 0}
-          onClick={() => onFilterChange(matches[index - 1].id)}
+          aria-disabled={index === 0}
+          onClick={() => index > 0 && onFilterChange(matches[index - 1].id)}
         >
           <ChevronLeft />
         </button>
@@ -44,15 +44,15 @@ export function PhotosFilterBar({matches, activeFilter, onFilterChange}: PhotosF
           <select id="match-album" value={activeFilter} onChange={(e) => onFilterChange(e.target.value)}>
             {matches.map((match) => (
               <option key={match.id} value={match.id}>
-                {match.label} · {formatDate(match.date)} ({match.files.length})
+                {match.label} · {formatDate(match.date)} ({match.count})
               </option>
             ))}
           </select>
         </div>
         <button
           aria-label="Older match"
-          disabled={index >= matches.length - 1}
-          onClick={() => onFilterChange(matches[index + 1].id)}
+          aria-disabled={index === matches.length - 1}
+          onClick={() => index < matches.length - 1 && onFilterChange(matches[index + 1].id)}
         >
           <ChevronRight />
         </button>

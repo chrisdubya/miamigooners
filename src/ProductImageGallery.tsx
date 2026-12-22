@@ -1,10 +1,13 @@
 'use client'
 import {useState} from 'react'
+import Image from 'next/image'
 import {Card, CardMedia, IconButton} from '@mui/material'
 import {ArrowBack, ArrowForward} from '@mui/icons-material'
 
 interface ProductImage {
   url: string
+  width: number
+  height: number
   altText?: string
 }
 
@@ -48,9 +51,13 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
     <div>
       {/* Main Image */}
       <Card style={{position: 'relative', marginBottom: 16}}>
-        <CardMedia
-          component="img"
-          image={currentImage.url}
+        <Image
+          src={currentImage.url}
+          width={currentImage.width || 800}
+          height={currentImage.height || 600}
+          sizes="(max-width: 899px) 100vw, (max-width: 1200px) 50vw, 560px"
+          loading="eager"
+          fetchPriority="high"
           alt={currentImage.altText || productTitle}
           style={{width: '100%', height: 'auto', maxHeight: 600, objectFit: 'contain'}}
         />
@@ -96,6 +103,8 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
 
             {/* Image Counter */}
             <div
+              role="status"
+              aria-atomic="true"
               style={{
                 position: 'absolute',
                 bottom: 8,
@@ -107,6 +116,7 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
                 fontSize: '0.8rem',
               }}
             >
+              <span className="sr-only">{currentImage.altText || productTitle}, image </span>
               {currentImageIndex + 1} / {images.length}
             </div>
           </>
@@ -115,10 +125,11 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
 
       {/* Thumbnail Navigation */}
       {hasMultipleImages && (
-        <div style={{display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 8}}>
+        <div style={{display: 'flex', gap: 8, overflowX: 'auto', padding: 6}}>
           {images.map((image, index) => (
             <Card
               component="button"
+              aria-label={`Show image ${index + 1} of ${images.length}, ${image.altText || productTitle}`}
               aria-pressed={currentImageIndex === index}
               key={index}
               onClick={() => goToImage(index)}
@@ -134,10 +145,11 @@ export const ProductImageGallery = ({images, productTitle}: ProductImageGalleryP
                 },
               }}
             >
-              <CardMedia
-                component="img"
-                image={image.url}
-                alt={image.altText || `${productTitle} ${index + 1}`}
+              <Image
+                src={image.url}
+                width={100}
+                height={76}
+                alt=""
                 style={{
                   width: '100%',
                   height: '100%',

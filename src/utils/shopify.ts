@@ -17,6 +17,8 @@ export interface ShopifyProduct {
     edges: Array<{
       node: {
         url: string
+        width: number
+        height: number
         altText?: string
       }
     }>
@@ -92,6 +94,8 @@ const PRODUCTS_QUERY = `
             edges {
               node {
                 url
+                width
+                height
                 altText
               }
             }
@@ -143,6 +147,8 @@ const PRODUCT_BY_HANDLE_QUERY = `
         edges {
           node {
             url
+            width
+            height
             altText
           }
         }

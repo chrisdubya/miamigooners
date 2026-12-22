@@ -36,7 +36,7 @@ export const PolicyModal = ({open, onClose, title, children}: PolicyModalProps) 
           <Close />
         </IconButton>
       </DialogTitle>
-      <DialogContent dividers>
+      <DialogContent dividers sx={{overflowWrap: 'anywhere', '& a': {color: 'secondary.main'}}}>
         {children}
       </DialogContent>
       <DialogActions>

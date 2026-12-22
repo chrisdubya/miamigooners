@@ -25,7 +25,7 @@ export function Footer() {
             <h2 className="mg-label">Club links</h2>
             <Link href="/#matches">Matches</Link>
             <Link href="/#locations">Where we watch</Link>
-            <Link href="/matchday-photos">Photos</Link>
+            <Link href="/matchday-photos" prefetch={false}>Photos</Link>
             <Link href="/shop">Shop</Link>
             <a href="https://www.arsenalamerica.com/branches/" target="_blank" rel="noopener noreferrer">
               Arsenal America
@@ -34,7 +34,7 @@ export function Footer() {
           <div>
             <h2 className="mg-label">Follow us</h2>
             <SocialLinks />
-            <a href="mailto:info@miamigooners.com">info@miamigooners.com</a>
+            <a className={styles.email} href="mailto:info@miamigooners.com">info@miamigooners.com</a>
           </div>
         </div>
         <div className={styles.bottom}>
